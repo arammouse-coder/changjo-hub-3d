@@ -1,0 +1,9 @@
+Keep exactly unchanged: the camera angle, the framing, the two floor plates and their arrangement, every wall, column, window and stair position, and the position, size, shape and color of every piece of furniture and every object in the input image. Do not add, remove, move or resize anything. No text, letters, numbers, signs, logos or people anywhere.
+
+Change only how it is rendered: turn this 3D model screenshot into a photorealistic architectural cutaway visualization of two real, built interiors - a basement children's reading cave and a ground-floor bookstore that borrows the language of a restaurant - seen from above as an axonometric dollhouse section with the ceilings removed. It must look like a high-end architectural photograph of real, physical materials, not a CGI render or an AI illustration.
+
+Lighting: neutral to slightly warm white light (about 3500-4000 K), soft daylight from above plus the interior light sources in the model glowing softly (LED lines under shelves, opal globe lamps, lightboxes, backlit bands). Smooth light falloff and gentle gradients on the walls, soft contact shadows under every object, no blown-out highlights, no crushed black shadows, no bloom halos.
+
+Materials with real micro-texture: oak and walnut wood grain, matte plaster with subtle tonal variation, woven fabric and felt on cushions and seats, brushed stainless steel, real book spines with varied sizes, clear glass with faint reflections, floors with soft blurred reflections. The saturated colors (cobalt blue, vermilion, yellow-green, yellow, tomato red, pink) stay exactly where they are, as real lacquered or painted surfaces; neutral areas stay cream, oak and light grey.
+
+Edges and lines: crisp, straight, physically accurate edges with tiny highlights on slightly rounded corners, thin shadow gaps between panels, cleanly cut wall sections in light grey. No painterly strokes, no warped geometry, no plastic sheen.

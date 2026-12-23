@@ -1,0 +1,6 @@
+const sh=require('sharp'),fs=require('fs');const d='G:/창조산업허브/3d-space/generated/report1217/',f=d+'2f-alt-g_wall.png',raw=d+'2f-alt-g_wall-원본.png';
+(async()=>{if(!fs.existsSync(raw))fs.renameSync(f,raw);const {data,info}=await sh(raw).removeAlpha().raw().toBuffer({resolveWithObject:true}),W=info.width,px=(x,y,c)=>(y*W+x)*3+c;
+ const x0=365,x1=578,y0=697;for(let x=x0;x<=x1;x++)for(let c=0;c<3;c++){const y1=x<410?745:768,w=Math.min(1,(x-x0)/8);let a=0,b=0;for(let k=0;k<8;k++){a+=data[px(x,y0-k,c)];b+=data[px(x,y1+(k%3),c)];}a/=8;b/=8;for(let y=y0;y<=y1;y++){const t=(y-y0)/(y1-y0),n=data[px(x,y0-10-(y-y0),c)]-data[px(x,y0-11-(y-y0),c)];data[px(x,y,c)]=Math.max(0,Math.min(255,data[px(x,y,c)]*(1-w)+w*(a*(1-t)+b*t+n*.5)));}}
+ const card=await sh(d+'2f-alt-g_photo.png').extract({left:1237,top:718,width:36,height:38}).resize(33,29).modulate({brightness:.99}).toBuffer();
+ await sh(data,{raw:{width:W,height:info.height,channels:3}}).composite([{input:card,left:168,top:631}]).png().toFile(f);
+ await sh(f).extract({left:40,top:540,width:580,height:300}).resize(1160).png().toFile(process.argv[2]);console.log('ok');})()

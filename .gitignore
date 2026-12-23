@@ -1,0 +1,66 @@
+# 3D 코드와 실행에 필요한 모델 · 이미지만 올린다.
+# 납품 문서 · 견적 · 받은 자료 · 생성 이미지는 올리지 않는다.
+
+# 설치 · 빌드 산출물
+node_modules/
+dist/
+*.log
+*.out
+
+# 비밀값
+.env
+.env.*
+*.pem
+*.key
+
+# 생성 이미지 · 출력물 · 참고 자료
+/generated/
+/output/
+/storybook/
+/레퍼런스/
+
+# 문서 파일은 어디에 있든 제외
+*.pptx
+*.pdf
+*.xlsx
+*.docx
+*.hwp
+*.hwpx
+*.zip
+*.dwg
+*.skp
+*.mp4
+*.db
+
+# work: 3D 작업 폴더 셋만 올린다
+/work/*
+!/work/rev1212/
+!/work/goods1217/
+!/work/gourmet1217/
+
+# rev1212: 받은 이미지 · 피드백 제외
+/work/rev1212/feedback/
+/work/rev1212/loved/
+/work/rev1212/official/
+/work/rev1212/refs-1214/
+/work/rev1212/tmp/
+
+# goods1217: 3D 텍스처(site/tex)만 남기고 캡처 · 견적 제외
+/work/goods1217/tex/
+/work/goods1217/base*/
+/work/goods1217/win/
+/work/goods1217/test*/
+/work/goods1217/final*/
+/work/goods1217/bak-*/
+/work/goods1217/server-*.txt
+/work/goods1217/build-goods.cjs
+
+# gourmet1217: 캡처 · 덱 · 견적 제외
+/work/gourmet1217/base*/
+/work/gourmet1217/ref/
+/work/gourmet1217/fix/
+/work/gourmet1217/tmpst/
+/work/gourmet1217/deck/
+/work/gourmet1217/est/
+/work/gourmet1217/cuts-share/
+/work/gourmet1217/*.png

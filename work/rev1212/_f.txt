@@ -1,0 +1,166 @@
+﻿common: Photorealistic interior photograph of a built public library, natural overcast daylight plus recessed ceiling light panels, neutral white balance. Every finish listed here is fixed: keep each object's material, colour, shape, size and position exactly as in the 3D underlay; do not recolour, restyle, move, add or remove furniture, columns, openings, lamps or characters. Real matte materials with visible grain, joints and edges; refined graphic taste; no glossy CG sheen, no fantasy lighting, no extra signage. All structural columns are SQUARE, smooth white plaster, never round, never bare concrete. Ceilings are flat matte white with flush recessed 1200 x 600 mm opal light panels. Windows have thin dark-grey mullions; outside is always the same: soft overcast daylight on a garden of blurred green trees, no sun patches, no cars, no city skyline.
+b1.floor.hex: #b9b0a3
+b1.floor.en: seamless matte warm-greige linoleum floor, no pattern
+b1.wall.hex: #f1ede4
+b1.wall.en: matte warm-white painted plaster walls with a low white skirting
+b1.ceiling.hex: #f4f2ec
+b1.ceiling.en: flat matte white plaster ceiling with flush recessed 1200 x 600 mm opal light panels on a regular grid
+b1.column.hex: #f1ede4
+b1.column.en: square white plaster structural column with sharp corners
+b1.window.hex: #3c3f42
+b1.window.en: clear glazing with thin dark-grey aluminium mullions exactly as in Image 1. West and north glazing: soft overcast daylight, natural broad-leaved trees standing on a stone-paved plaza one storey BELOW the 1F floor (simple green blobs in Image 1 = real leafy trees of the same size and place, slightly soft). No cars, no city skyline, no people. Where Image 1 shows a plain corridor, lobby or wall beyond glass it is an INDOOR space with flat ceiling lights: never trees, sky or a street there
+b1.ply.hex: #f0dfc2
+b1.ply.en: very pale blond birch plywood with clear matte lacquer — one and the same sheet for the box tunnel, the wave shelves and the book-compartment wall
+b1.plyEdge.hex: #c49a5e
+b1.plyEdge.en: exposed striped birch-ply edge, slightly darker honey lines
+b1.bookWallNiche.hex: #4b3122
+b1.bookWallNiche.en: each book compartment lined with a thin dark-walnut frame and a coloured wool-felt back
+b1.oak.hex: #cda677
+b1.oak.en: natural light oak, matte oil finish (panel wall, platforms, reading steps, table tops)
+b1.oakPanelWall.hex: #cda677
+b1.oakPanelWall.en: light-oak wall of large flat veneer panels with fine shadow joints, matte oil finish (only the digital zone wall behind the phones and arcade screens is fluted slats)
+b1.fridge.hex: #f4ead0
+b1.fridge.en: secret door disguised as a cream enamel 1950s refrigerator with chrome handles and trim, set flush in the flat oak panel wall
+b1.lightbox.hex: #fff1dc
+b1.lightbox.en: cream opal back-lit lightbox header band in a thin oak frame, black bold grotesque capitals
+b1.cobalt.hex: #1f47d6
+b1.cobalt.en: matte cobalt-blue lacquer (curved low shelf with rounded-rectangle openings, cushions)
+b1.cream.hex: #f3ead6
+b1.cream.en: matte cream lacquer
+b1.maple.hex: #ecd6ac
+b1.maple.en: hidden room ABOVE 1.2 m: pale maple veneer panels, shelves and cupboards, clear matte
+b1.tomato.hex: #e4462c
+b1.tomato.en: hidden room BELOW a level 1.2 m line: matte tomato-red lacquer on walls, plinths and cupboard fronts
+b1.tomatoDk.hex: #b93a25
+b1.tomatoDk.en: deeper tomato-red wool felt (seat pads, carpet insets in the hidden room)
+b1.hiddenBookcase.hex: #e4462c
+b1.hiddenBookcase.en: tomato-red bookcase on the south wall with one large round reading hole lined in oak
+b1.haechiPlatform.hex: #cda677
+b1.haechiPlatform.en: low rounded-corner light-oak platform, 2.2 x 1.9 m and 120 mm high, with a warm LED glow line under its edge
+b1.hiddenCeilingLight.hex: #fff4e4
+b1.hiddenCeilingLight.en: one large round flush opal ceiling light disc, 1.4 m diameter
+b1.terra.hex: #c8643c
+b1.terra.en: story-cave wall: matte hand-trowelled terracotta lime plaster with arched and round openings
+b1.caveYellow.hex: #f2c14a
+b1.caveYellow.en: warm yellow matte lining inside the small arched niches and the cave soffit
+b1.caveMint.hex: #a9e0cc
+b1.caveMint.en: pale mint matte lining inside the low crawl arches on the right
+b1.caveCream.hex: #f6e7cc
+b1.caveCream.en: cream matte plaster on the inner cave wall, lit by one round paper lantern
+b1.caveFloor.hex: #cda677
+b1.caveFloor.en: light-oak plank platform, 100 mm high, with a rounded front edge
+b1.cushion.hex: #9cc4e8
+b1.cushion.en: round wool-felt floor cushions in sky blue, orange and cream only
+b1.pictureFrame.hex: #f7c52b
+b1.pictureFrame.en: the existing corridor windows as they are: thin dark-grey metal frame, flush clear glass, set in a plain warm-white painted wall; colour only inside the room behind the glass
+b1.tunnel.hex: #f0dfc2
+b1.tunnel.en: one long walk-in tunnel in very pale blond birch plywood with a smooth barrel-vaulted top, real bent plywood with fine grain and thin sheet joints, crisp striped ply edges
+b1.rings.hex: #1f47d6
+b1.rings.en: round holes of different sizes through the tunnel wall: one large hole with a thick cobalt-blue lacquered ring, one with a vermilion ring, one with a natural wood ring, small ones with a tinted translucent lens (yellow, mint, orange), each in exactly the place, size and colour of Image 1
+b1.carpet.hex: #d9b9a0
+b1.carpet.en: round pink-beige short-pile carpet
+b1.waveShelf.hex: #f0dfc2
+b1.waveShelf.en: three low curved bench-bookshelves in the same very pale blond birch plywood whose top rises in one soft wave; open cells with face-out picture books, a thin warm light line under the lip
+b1.bigCushion.hex: #ff6a1f
+b1.bigCushion.en: large square floor cushions, about 900 mm, in matte wool felt: warm grey and orange
+b1.bookWall.hex: #f0dfc2
+b1.bookWall.en: full-height pale birch-plywood wall of square book compartments, one front-facing picture book per compartment, one round peephole
+b1.secretDoor.hex: #ffb04a
+b1.secretDoor.en: secret door hidden in that book wall: a thin warm amber line of light leaks out along the door outline (top, side and foot); one compartment holds a vermilion-red round ring handle in a glowing recess; the door leaf is as thick as the wall, its edge lacquered vermilion, on slim brass hinges
+b1.chalk.hex: #2f3f3a
+b1.chalk.en: full-width dark green-grey chalkboard wall with childlike white and coloured chalk line drawings exactly as in Image 1 and a slim wooden chalk tray at child height
+b1.meshStair.hex: #44474a
+b1.meshStair.en: steel stair: dark charcoal-grey steel stringers, plain grey treads, railings of square wire mesh in slim dark steel frames: never glass panels
+f1.floor.hex: #d3cec4
+f1.floor.en: large-format matte pale warm-grey terrazzo-look tile with fine tone-on-tone speckle and thin flush joints
+f1.wall.hex: #f2efe8
+f1.wall.en: matte white painted plaster
+f1.ceiling.hex: #f4f2ec
+f1.ceiling.en: flat matte white ceiling with flush recessed 1200 x 600 mm opal light panels on a regular grid, no exposed services
+f1.column.hex: #f2efe8
+f1.column.en: square white plaster structural column with sharp corners, never round, never bare concrete
+f1.window.hex: #3c3f42
+f1.window.en: full-height clear curtain wall with thin dark-grey aluminium mullions exactly as in Image 1. West and north glazing: soft overcast daylight, natural broad-leaved trees standing on a stone-paved plaza one storey BELOW the 1F floor (simple green blobs in Image 1 = real leafy trees of the same size and place, slightly soft). No cars, no city skyline, no people. Where Image 1 shows floor, ceiling lights, plain walls or columns beyond glass it is the building's INDOOR lobby or side room: plain, empty, evenly lit: never trees, sky or a street there
+f1.amberFin.hex: #e8932a
+f1.amberFin.en: full-height 12 mm translucent amber acrylic vertical fins with polished edges, glowing softly as daylight passes through
+f1.amberShelfBoard.hex: #4b3122
+f1.amberShelfBoard.en: slim 18 mm dark-walnut shelf boards spanning between the amber fins, no back panel
+f1.amberFamily.hex: #e8932a
+f1.amberFamily.en: open bookcase built from translucent amber acrylic vertical fins carrying slim dark-walnut shelf boards, no back panel — identical construction for the north-window shelf (15), the reserved-seat dividers (19) and the east glass-side shelf (27); never all-wood, never all-acrylic boxes
+f1.specialsDrum.hex: #dfe8ea
+f1.specialsDrum.en: 'Today's Special' display ring around the square white column (12): sixteen separate clear-acrylic trays tilted outwards in a ring about 1.6 m across, one face-up book per tray, carried by a slim octagonal aluminium-profile rail on eight thin square aluminium legs; completely open underneath, the column visible down to the floor — never a solid drum
+f1.specialsTop.hex: #fff1dc
+f1.specialsTop.en: three opal globe lamps on short brass stems rising between the column and the trays; on the column, pairs of thin aluminium-framed cream back-lit lightboxes meeting at the corner (left 'Today's Special' in two lines, right 'Tasting', black bold grotesque), and a white bent pipe carrying a small white square sign with a black down arrow
+f1.barFront.hex: #c8cbcd
+f1.barFront.en: long bar counter with rounded ends, smooth horizontally brushed stainless-steel front without any ribs, vermilion band below the steel top, warm LED line at the toe; curved glass showcase with thin black frames at the east end
+f1.barTop.hex: #b9bcbe
+f1.barTop.en: brushed stainless-steel counter top with a rounded edge
+f1.barRed.hex: #e0341f
+f1.barRed.en: vermilion-red lacquer: the band under the counter top, the tubular frame carrying the globe lamps, and the stool seats
+f1.barStool.hex: #e0341f
+f1.barStool.en: diner stools: round vermilion-red seat with a ribbed chrome rim on a polished chrome pedestal with foot ring
+f1.barCanopy.hex: #fff1dc
+f1.barCanopy.en: cinema-marquee lightbox canopy following the bar outline: cream opal face divided into three rows by thin black horizontal lines and into panels of varying width by thin black vertical lines, slim black outer frame, red underside; only a few cells carry one word each (Starters, Mains, Sides, Desserts, Specials, To Go) in black bold condensed grotesque, all other cells empty; under the east end a red tube frame with seven round lit discs spelling GOURMET; cream pill signs 'Order Here' (south) and 'Pick Up Here' (north)
+f1.barBack.hex: #4b3122
+f1.barBack.en: dark-walnut back bar with round portholes and an orange back-lit recess
+f1.globeLamp.hex: #fff1dc
+f1.globeLamp.en: matte opal glass globe lamps on small brass bases
+f1.skyShelf.hex: #9cc4e8
+f1.skyShelf.en: double-sided bookcases in matte powder sky-blue lacquer with a cream opal lightbox header on top
+f1.oak.hex: #cda677
+f1.oak.en: natural light oak, matte oil finish (reading-table tops, side tables)
+f1.terrazzoLeg.hex: #1c1c1e
+f1.terrazzoLeg.en: reading tables: light-oak top on arched slab legs of black terrazzo with white marble chips
+f1.chair.hex: #8fb3d8
+f1.chair.en: cantilever chairs with light-blue upholstered seat and back on polished chrome tube frames
+f1.lounger.hex: #c9a882
+f1.lounger.en: wave-shaped loungers upholstered in camel boucle on a recessed black plinth
+f1.armchair.hex: #b7773f
+f1.armchair.en: caramel aniline-leather armchairs and channel-tufted banquettes
+f1.walnut.hex: #4b3122
+f1.walnut.en: dark walnut veneer, matte (round column bookcase, back bar, shelf boards, niche rings)
+f1.nicheWall.hex: #c79a63
+f1.nicheWall.en: matte tan panel wall with fine black shadow joints and a regular grid of round niches
+f1.nicheRing.hex: #4b3122
+f1.nicheRing.en: each round niche lined with a dark-walnut ring and one slim walnut shelf
+f1.nicheLight.hex: #fff4e2
+f1.nicheLight.en: even warm-white back-light inside every round niche
+f1.coneLamp.hex: #c4563a
+f1.coneLamp.en: small terracotta-red cone-shade lamps on thin stems on top of the bookcases
+f1.newRack.hex: #e6d0a6
+f1.newRack.en: new-arrivals rack (13) beside the ring: aluminium T-slot profile uprights with levelling feet, three tiers of tilted pale birch-plywood boards in an A-frame with face-out books on both long sides and a warm light line under each tier; below, a wider glass-topped low cabinet — one half glass vitrine with vases and stacked books, the other half birch doors; book stacks and one opal globe lamp on top
+f1.showShelf.hex: #e8932a
+f1.showShelf.en: double-sided shop-window bookcases along the lobby glass: translucent amber acrylic fins and slim dark-walnut shelves, no back panel, face-out books standing back to back with deliberate empty gaps so light and views pass through, a small vase or book pile here and there
+f1.windowSeat.hex: #c9a675
+f1.windowSeat.en: deep light-oak portal frames between those bookcases (fine straight grain, crisp mitred corners), each holding two facing seats with caramel leather pads on inward-slanting oak supports and one small round oak table on a black column leg, clear glass behind
+f1.tableau.hex: #c9a675
+f1.tableau.en: shop-window tableau like a restaurant food display: low light-oak plinth with a thin vermilion line, five matte round pedestals of different heights (vermilion, white, sky blue, ochre, white) each with a white plate and books, some under clear glass cloches with a brass knob
+f1.meshGuard.hex: #44474a
+f1.meshGuard.en: 1.3 m high guard of square wire mesh in slim dark charcoal steel frames around the stair opening, plain grey stair floor: never glass panels
+f1.oakBench.hex: #cda677
+f1.oakBench.en: low natural-oak bookcase, 800 mm high, with face-out art books and a tilted top row, joined to a long low bench with a caramel leather pad and a small oak side table
+characters.sheet: Official Seoul characters 'HECHI & SOUL FRIENDS' only — truth = the official guideline V1.1 pages in work/rev1212/official/ (p07 face, p08 turnaround, p12 seated reading pose, p143 seated sculpture from four sides, p17-p18 Hou, p23-p24 Moo, p26 scale, p29 group) and the prompt attachments generated/rev1212/ref/hechi-official.png and friends-official.png. The guideline forbids altering the characters: never restyle, recolour, dress, age or re-proportion them, and add no other mascots. Pose, size and position come from the 3D underlay (src/rev1212/chars.js).
+characters.haechi: Official Seoul mascot HECHI in its seated reading pose: one tall barrel-shaped body fused with the head (no neck, no separate head, not a bear or a cat) that narrows gently to a flat-topped rounded dome; soft orchid-pink short plush fur; two short stubby nubs on top of the head with pink bases and teal tips, tilted differently (its own right one almost upright, its own left one leaning outward); a small tone-on-tone cloud-curl mark on the forehead; two small upright white rounded-rectangle eyes close to the nose, each with a narrow dark-brown pupil with a tiny notch highlight; a glossy red rounded-rectangle nose between the eyes; a wide thin mouth line turning up slightly at the ends with two small white fangs at EACH end (four in all, the outer ones larger, none in the middle); a dark teal-green metallic ball bell at the chest; an arch-shaped cream belly patch (round top, squarer bottom); thick arms coming down outside the body, each with two teal bands whose edges are slightly jagged, round pink paws holding an open medium-blue hardcover book at lower-chest height BELOW the bell so the face and bell stay fully visible; small magenta three-lobed wings on the upper back, showing left and right of the body at mouth height; short thick legs stretched forward with round cream sole pads; three small darker-pink scale ticks on each flank; a thick tail rising straight up from the MIDDLE of the back, banded pink and teal with jagged band edges and a pink tip. Seen from behind: plain
+characters.friend: Official Seoul friend MOO (the black-tortoise guardian) seated reading: a tall slim rounded green pillar body with head and long neck in one piece (cucumber-like silhouette with a slight waist), smooth matte fresh green like clay, not furry; a tiny white cone horn on the crown; two tiny dark-brown dot eyes set close together high on the face; one thin dark-green mouth line running right across the face with a long slim white tusk hanging down from each end; a small pale-green oval on the lower belly; short stubby arms and round stubby feet pointing forward; on the lower back a round turtle shell like a shield, wider than the body — grey rim, dark slate-blue dome with six short pale radial dashes; holds a small open orange-red book at chest height. About 0.56 m tall beside the 1.0 m seated small Hechi. Never a frog, never with leaves or pink cheeks.
+characters.tiger: Official Seoul friend HOU (the white-tiger guardian) standing in the calm front pose: fluffy pure-white fur; a very large wide rounded-box head, bigger than the small body, with two round ears with pale lavender insides; a small lavender scribble of three loops on the forehead; two big white half-moon eyes slanting up at the outer ends, each with a lavender upper line and a small dark-brown pupil near the inner side; a thin lavender closed smile line with one tiny white fang at its own left end; two short lavender-blue stripes on each cheek; small body, short arms hanging at the sides with one lavender-blue mark each, short stubby legs; a BLACK martial-arts belt round the waist knotted at the front with two short hanging ends; a thick white tail curving up behind with four lavender-blue stripes. About 0.55 m tall. No black or charcoal tiger stripes, no pink nose, never a polar bear or a cat.
+characters.peek: Flat cut-out boards with the unaltered official 2D artwork (guideline pages 38, 52, 59), standing inside the room behind the glass; the real window frame hides the rest. Nothing outside the opening.
+characters.colors.hechiPink: #eb94bf
+characters.colors.hechiMark: #e272ab
+characters.colors.hechiTeal: #57a8a6
+characters.colors.hechiCream: #ebe3d6
+characters.colors.hechiWing: #d64a7c
+characters.colors.hechiNose: #d8323c
+characters.colors.hechiBell: #4f8a80
+characters.colors.hechiBook: #7d9dcf
+characters.colors.eyeBrown: #4a2620
+characters.colors.mooGreen: #58b260
+characters.colors.mooBelly: #d3ead2
+characters.colors.mooMouth: #2c6e3a
+characters.colors.mooShell: #555a70
+characters.colors.mooShellRim: #8b8782
+characters.colors.mooBook: #dd5a2c
+characters.colors.houWhite: #f3f1f4
+characters.colors.houStripe: #8b9de0
+characters.colors.houLavender: #8f86d6
+characters.colors.houEar: #dcd9f3
+characters.colors.houBelt: #1f1f22

@@ -1,0 +1,1 @@
+﻿원래 값(분): monitor-timeout-ac 5, monitor-timeout-dc 3, standby-timeout-ac 5, standby-timeout-dc 3 — 작업 끝나면 되돌릴 것 (2026-12-11 변경)

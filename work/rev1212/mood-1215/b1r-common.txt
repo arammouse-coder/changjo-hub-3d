@@ -1,0 +1,17 @@
+The attached image is a rough 3D massing capture of a REAL room: the basement floor of a public children's content library, ceiling height 3.0 m. Turn it into ONE photorealistic interior architectural photograph, 16:9, from exactly the same camera position, same lens, same perspective. Verticals straight.
+
+KEEP EXACTLY, this is the existing building and must not change: the room proportions and every wall position; the punched rectangular windows and the glazed double door in the walls; the plain flush service doors; the black steel stair with its coloured tread bands, its landings, wire-mesh balustrades and slim white square posts; the tall glazing of the stair hall with its tinted colour film (pink, orange, yellow, violet); and the position, size and outline of every block that has been added in the capture. Do not add columns that are not in the capture. Do not move, resize or delete any block.
+
+CEILING, existing and untouched: an ordinary flat matte-white acoustic-tile ceiling at 3.0 m with square 600 mm recessed LED panels in a regular grid (exactly where the bright squares are), a few round air diffusers and tiny sprinkler heads. Nothing hangs from it, nothing is fixed to it, no colour on it. If small white spheres appear just under the ceiling in the capture, delete them.
+
+SHELL: warm-white matte painted walls. Floor: seamless pale warm-grey resin with a soft satin reflection. Where the capture shows flat coral-pink shapes on the floor, make them one flat matte coral-pink floor finish with soft curved edges, on the floor only, never on walls or ceiling.
+
+LOOK: a calm contemporary art gallery that hides a children's hideout. Outside, everything added is satin warm-white, like plaster or lacquer sculptures. Colour lives only INSIDE things: deep tangerine wool felt, cobalt blue felt, midnight blue. Everyday objects are recast as simplified, smooth, monochrome white sculptures on 8 cm white plinths, each with a tiny blank white caption plate like a museum label.
+
+PALETTE: warm white #F3F1EC, pale grey floor #DEDCD7, coral #F0806F, tangerine felt #E0662A, cobalt #2244C0, midnight #1B2E8C, lamp glow #FFF1DC (3000 K).
+LIGHT: calm and slightly dim ambient light from the ceiling panels, warm glow from inside the objects, soft daylight from the stair hall glazing where it is visible. No blown highlights, no crushed black shadows.
+STYLE: real interior photography for a design magazine, natural exposure, fine material grain (plaster trowel texture, felt fibre, satin lacquer, resin floor), slight sensor noise, no CGI gloss.
+
+NEGATIVE: no people, no text, no letters, no numbers, no signage, no exit signs, no cartoon characters, no mascots, no brand logos, no scattered toys, no pastel rainbow, no primary-colour blocks on walls, no wood, no rubber mats, no bean bags, no patterned rugs, no small children's tables and chairs, no chalkboard, no neon, no vintage retro props, no red British phone box, no pendant lamps, no lamps on the ceiling, no track lights, no plants, no warped or melted geometry, no fisheye distortion.
+
+WHAT THE BLOCKS IN THIS VIEW ARE:

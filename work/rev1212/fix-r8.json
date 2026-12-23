@@ -1,0 +1,12 @@
+[
+  {
+    "id": "f1_digital",
+    "images": ["generated/rev1212/img/f1_digital_nano-banana-3_r7.png"],
+    "prompt": "Edit Image 1. Keep everything exactly as it is - camera, layout, furniture, ring pendant light on its thin wires, flat ceiling, people silhouettes, light. Change only this: remove the steel posts that continue above the two pairs of screens up to the ceiling. Each pair of portrait screens is carried only by two short stainless posts rising from the round counter below; the posts end at the top edge of the screens at 2.3 m height, and above the screens there is nothing - only open air and the plain flat ceiling far above. Also replace any readable real words on book covers with abstract graphic covers."
+  },
+  {
+    "id": "f1_curation",
+    "images": ["generated/rev1212/img/f1_curation_nano-banana-3_r7.png"],
+    "prompt": "Edit Image 1. Keep everything exactly as it is. Change only this: in the middle distance the round video island has posts that run up to the ceiling - remove the part of the posts above the screen, so that the portrait screen is carried only by short stainless posts rising from the round counter and ends at 2.3 m height with open air above it. Nothing else changes."
+  }
+]

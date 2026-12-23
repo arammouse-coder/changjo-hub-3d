@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>앵글 잡기 — 상상케이브 · 컬쳐고멧</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Pretendard,'Malgun Gothic',sans-serif;color:#1b1a18;background:#f1eee8;font-size:14px}
+body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh}
+header{grid-column:1/3;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #ddd7cc;flex-wrap:wrap}
+header b{font-size:17px;margin-right:6px}header .sp{flex:1}
+button{font:inherit;padding:8px 13px;border:1px solid #c9c2b5;background:#fff;border-radius:7px;cursor:pointer;color:inherit}button:hover{background:#f6f2ea}
+button.on{background:#1b1a18;color:#fff;border-color:#1b1a18}button.go{background:#d9401f;border-color:#d9401f;color:#fff;font-weight:700}
+#plan{position:relative;overflow:hidden;border-right:1px solid #ddd7cc;background:#fbfaf7;touch-action:none}
+#plan>svg{width:100%;height:100%;display:block;user-select:none}
+#right{display:flex;flex-direction:column;min-height:0;min-width:0}
+#shot{position:relative;width:100%;aspect-ratio:16/9;background:#222;flex:none;max-height:56vh}
+#shot iframe,#shot img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}#shot img{display:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#222;text-align:center;line-height:1.7}
+#ctl{padding:10px 14px;background:#fff;border-bottom:1px solid #ddd7cc;flex:none}
+#ctl h2{margin:0 0 8px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.row label{display:flex;gap:7px;align-items:center;flex:1 1 150px}.row input[type=range]{flex:1;min-width:60px}
+.row output{width:52px;text-align:right;font-variant-numeric:tabular-nums}
+#btns{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+#list{overflow:auto;padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;align-content:start;grid-auto-rows:max-content;flex:1;min-height:0}
+.c{border:2px solid transparent;background:#fff;border-radius:8px;overflow:hidden;cursor:pointer;padding:0;text-align:left;display:block}
+.c.sel{border-color:#d9401f}.c.off{opacity:.42}.c .th{display:block;aspect-ratio:16/9;background:#ddd6c9 center/cover}.c span.t{display:block;padding:5px 8px 2px;font-size:12.5px;line-height:1.35}
+.c small{display:block;padding:0 8px 6px;color:#b23a1c;font-size:12px}.c small.ok{color:#4c7a3a}
+#msg{font-size:13px;color:#4c7a3a}
+.hint{color:#6b6558;font-size:13px}
+</style></head><body>
+<header><b>앵글 잡기</b><button data-lv="B1">B1 상상케이브</button><button data-lv="F1">1F 컬쳐고멧</button>
+<span class="hint">점 = 카메라 자리(끌어서 이동) · 흰 손잡이 = 보는 방향(끌어서 회전) · 빨간 시야 = 서로 겹치는 컷</span><span class="sp"></span><span id="msg"></span>
+<button id="allsug">추천 앵글 모두 적용</button><button class="go" id="done">이 앵글로 확정</button></header>
+<div id="plan"><svg id="ov" xmlns="http://www.w3.org/2000/svg"><g id="bB1"><!--B1--></g><g id="bF1"><!--F1--></g><g id="cams"></g></svg></div>
+<div id="right"><div id="shot"><iframe id="v" src="/view"></iframe><img id="now" alt="지금 이미지"><div id="wait">3D 여는 중…<br>30초쯤 걸립니다</div></div>
+<div id="ctl"><h2><span id="name"></span></h2><div class="row">
+<label>카메라 높이<input type="range" id="h" min="-1.6" max="3.2" step="0.05"><output></output></label>
+<label>위아래<input type="range" id="tilt" min="-0.9" max="0.5" step="0.01"><output></output></label>
+<label>넓게 보기<input type="range" id="fov" min="35" max="90" step="1"><output></output></label></div>
+<div id="btns"><button id="sug">추천 앵글</button><button id="reset">처음 앵글로</button><button id="keep"></button><button id="add">여기에 새 카메라</button><button id="cmp">지금 이미지와 비교</button></div></div>
+<div id="list"></div></div>
+<script>
+/*DATA*/
+const $=(s)=>document.querySelector(s),NS='http://www.w3.org/2000/svg',clone=(o)=>JSON.parse(JSON.stringify(o));
+const S=clone(CUTS);if(SAVED)for(const s of SAVED.cuts||[]){const c=S.find((k)=>k.id===s.id);if(c)Object.assign(c,s);else S.push(s);}
+let lv='B1',cur=S.find((c)=>c.fl==='B1'),app=null,ready=false,tm=0,cmp=false;
+const PAD={B1:[20,20,20,250],F1:[20,20,60,40]};
+for(const L of['B1','F1']){const s=$('#b'+L+' svg');s.removeAttribute('width');s.removeAttribute('height');const V=VIEW[L];s.setAttribute('width',(V.x1-V.x0)*V.s);s.setAttribute('height',(V.y1-V.y0)*V.s);}
+const X=(x)=>(x-VIEW[lv].x0)*VIEW[lv].s,Y=(y)=>(VIEW[lv].y1-y)*VIEW[lv].s;
+const look=(c)=>[c.x+3.5*Math.cos(c.a),c.y+3.5*Math.sin(c.a)];
+const near=(a,b)=>{if(a===b||a.fl!==b.fl||!a.keep||!b.keep)return false;let d=Math.abs(a.a-b.a)%(2*Math.PI);d=Math.min(d,2*Math.PI-d);const p=look(a),q=look(b);return d<0.75&&Math.hypot(p[0]-q[0],p[1]-q[1])<3.2;};
+const dup=(c)=>S.filter((k)=>near(c,k));
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+function drawPlan(){
+  const V=VIEW[lv],P=PAD[lv],w=(V.x1-V.x0)*V.s,h=(V.y1-V.y0)*V.s;
+  $('#ov').setAttribute('viewBox',[-P[0],-P[1],w+P[0]+P[2],h+P[1]+P[3]].join(' '));
+  $('#bB1').style.display=lv==='B1'?'':'none';$('#bF1').style.display=lv==='F1'?'':'none';
+  const g=$('#cams');g.textContent='';const list=S.filter((c)=>c.fl===lv).sort((a,b)=>(a===cur)-(b===cur)),u=w/900,
+  num=(c)=>S.filter((k)=>k.fl===lv).indexOf(c)+1;
+  for(const c of list){
+    const on=c===cur,R=(on?3.2:1.7)*V.s,half=Math.atan(Math.tan(c.fov*Math.PI/360)*16/9),cx=X(c.x),cy=Y(c.y),pt=(a,r)=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];
+    const[ax,ay]=pt(c.a-half,R),[bx,by]=pt(c.a+half,R),col=!c.keep?'#8b867b':dup(c).length?'#d9401f':'#1f5fae';
+    el('path',{d:`M${cx} ${cy}L${ax} ${ay}A${R} ${R} 0 0 0 ${bx} ${by}Z`,fill:col,'fill-opacity':on?.3:c.keep?.12:.04,stroke:col,'stroke-opacity':on?.9:.45,'stroke-width':(on?2:1)*u,'pointer-events':'none'},g);
+    const d=el('g',{style:'cursor:grab',opacity:c.keep?1:.5},g);el('circle',{cx,cy,r:(on?15:11)*u,fill:on?col:'#fff',stroke:col,'stroke-width':2.5*u},d);
+    const t=el('text',{x:cx,y:cy+4.5*u,'text-anchor':'middle','font-size':12.5*u,'font-weight':800,fill:on?'#fff':col,'pointer-events':'none'},d);t.textContent=num(c);
+    d.addEventListener('pointerdown',(e)=>{e.preventDefault();if(cur!==c){pick(c);}drag(e,'move');});
+    if(on){const[hx,hy]=pt(c.a,R*.8);el('line',{x1:cx,y1:cy,x2:hx,y2:hy,stroke:col,'stroke-width':2*u,'pointer-events':'none'},g);
+      const k=el('circle',{cx:hx,cy:hy,r:13*u,fill:'#fff',stroke:col,'stroke-width':3*u,style:'cursor:grab'},g);k.addEventListener('pointerdown',(e)=>{e.preventDefault();drag(e,'turn');});}
+  }
+}
+function drag(e0,kind){
+  const at=(e)=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('#ov').getScreenCTM().inverse()),V=VIEW[lv];return[p.x/V.s+V.x0,V.y1-p.y/V.s];};
+  const c=cur,[x0,y0]=at(e0),ox=c.x-x0,oy=c.y-y0;let moved=false;$('#v').style.pointerEvents='none';
+  const mv=(e)=>{const[x,y]=at(e);if(kind==='move'){if(!moved&&Math.hypot(x-x0,y-y0)<.06)return;moved=true;c.x=x+ox;c.y=y+oy;}else c.a=Math.atan2(y-c.y,x-c.x);drawPlan();apply();};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);$('#v').style.pointerEvents='';changed();};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);
+}
+function apply(){ // 3D 화면을 지금 카메라로 (세로선이 곧은 렌즈 시프트까지 최종 컷과 같게)
+  if(!ready)return;const c=cur,F=c.fl==='B1'?-5.4:0,p=[c.x,F+c.h,-c.y];
+  app.setCam(p,{target:[p[0]+Math.cos(c.a),p[1],p[2]-Math.sin(c.a)],fov:c.fov});shift();
+  const d=app.scene.getObjectByName('b1BookDoor');if(d)d.rotation.y=c.id==='b1_door_open'?d.userData.openAngle*.72:(d.userData.closedAngle||0);
+}
+function shift(){const w=$('#v').contentWindow,W=w.innerWidth,H=w.innerHeight,cam=app.camera;cam.setViewOffset(W,H,0,-cur.tilt/Math.tan(cur.fov*Math.PI/360)*H/2,W,H);}
+function panel(){
+  const c=cur;$('#name').textContent=(S.filter((k)=>k.fl===c.fl).indexOf(c)+1)+'. '+c.title;
+  for(const k of['h','tilt','fov']){$('#'+k).value=c[k];$('#'+k).nextElementSibling.value=k==='h'?c.h.toFixed(2)+' m':k==='fov'?Math.round(c.fov)+'°':Math.round(Math.atan(c.tilt)*57.3)+'°';}
+  const s=SUG[c.id];$('#sug').style.display=s?'':'none';$('#sug').textContent=s==='drop'?'추천: 빼기(다른 컷과 겹침)':'추천 앵글';
+  $('#keep').textContent=c.keep?'이 컷 빼기':'다시 넣기';$('#now').src='/img/'+c.id+'.jpg';$('#now').style.display=cmp?'block':'none';$('#cmp').classList.toggle('on',cmp);$('#cmp').style.display=c.isNew?'none':'';
+}
+function list(){
+  const L=$('#list');L.textContent='';S.filter((c)=>c.fl===lv).forEach((c,i)=>{const b=document.createElement('button');b.className='c'+(c===cur?' sel':'')+(c.keep?'':' off');
+    const d=dup(c).map((k)=>S.filter((q)=>q.fl===lv).indexOf(k)+1);b.innerHTML='<span class="th"></span><span class="t"></span><small></small>';
+    if(!c.isNew)b.firstChild.style.backgroundImage=`url(/img/${c.id}.jpg)`;b.children[1].textContent=(i+1)+'. '+c.title;
+    b.children[2].textContent=!c.keep?'뺀 컷':d.length?d.join(' · ')+'번과 겹침':c.isNew?'새 컷':'';b.onclick=()=>pick(c);L.appendChild(b);});
+  document.querySelectorAll('[data-lv]').forEach((b)=>b.classList.toggle('on',b.dataset.lv===lv));
+}
+function pick(c){cur=c;if(c.isNew)cmp=false;drawPlan();panel();list();apply();}
+function changed(){drawPlan();panel();list();clearTimeout(tm);tm=setTimeout(()=>send('/save').then((ok)=>{$('#msg').textContent=ok?'저장됨':'저장 실패 — 창을 닫지 말고 알려 주세요';}),400);}
+const send=(u)=>fetch(u,{method:'POST',body:JSON.stringify({at:new Date().toISOString(),cuts:S})}).then((r)=>r.ok).catch(()=>false);
+for(const k of['h','tilt','fov'])$('#'+k).oninput=(e)=>{cur[k]=+e.target.value;apply();changed();};
+document.querySelectorAll('[data-lv]').forEach((b)=>b.onclick=()=>{lv=b.dataset.lv;pick(S.find((c)=>c.fl===lv));});
+const sugTo=(c)=>{const s=SUG[c.id];if(!s)return;if(s==='drop')c.keep=false;else for(const k of['x','y','h','a','tilt','fov'])c[k]=s[k];};
+$('#sug').onclick=()=>{sugTo(cur);apply();changed();};
+$('#allsug').onclick=()=>{S.forEach(sugTo);apply();changed();};
+$('#reset').onclick=()=>{const o=CUTS.find((c)=>c.id===cur.id);if(o){Object.assign(cur,clone(o));apply();changed();}};
+$('#keep').onclick=()=>{cur.keep=!cur.keep;changed();};
+$('#add').onclick=()=>{let n=1;while(S.some((c)=>c.id===(lv==='B1'?'b1':'f1')+'_new'+n))n++;const c={...clone(cur),id:(lv==='B1'?'b1':'f1')+'_new'+n,title:'새 카메라 '+n,isNew:true,keep:true,x:cur.x+.6};S.push(c);pick(c);changed();};
+$('#cmp').onclick=()=>{cmp=!cmp;panel();};
+$('#done').onclick=async()=>{const ok=await send('/done');$('#msg').textContent=ok?'확정했습니다. 이 앵글로 이미지를 만듭니다.':'저장 실패 — 창을 닫지 말고 알려 주세요';};
+// 3D 화면에서 직접 끌거나 WASD 로 움직여도 평면에 따라온다
+const wait=setInterval(()=>{const w=$('#v').contentWindow;if(!w||!w.__ready||!w.__app)return;clearInterval(wait);app=w.__app;ready=true;$('#wait').remove();
+  const D=w.document,st=D.createElement('style');st.textContent='#ui,#loading{display:none!important}';D.head.appendChild(st);const mb=D.getElementById('moodBtn');if(mb&&/무드/.test(mb.textContent))mb.click();
+  let busy=0;const pull=()=>{const p=app.camera.position,F=cur.fl==='B1'?-5.4:0,y=app.yaw;cur.x=p.x;cur.y=-p.z;cur.h=p.y-F;cur.a=Math.atan2(Math.cos(y),-Math.sin(y));drawPlan();};
+  const end=()=>{if(!busy)return;busy=0;pull();cur.tilt=Math.max(-.9,Math.min(.5,cur.tilt+Math.tan(app.camera.rotation.x)));apply();changed();};
+  const down=new Set();w.addEventListener('pointerdown',()=>{busy=1;});w.addEventListener('pointerup',()=>{if(!down.size)end();});
+  w.addEventListener('keydown',(e)=>{if(e.code==='KeyL')return;down.add(e.code);busy=1;});w.addEventListener('keyup',(e)=>{down.delete(e.code);if(!down.size)setTimeout(end,60);});
+  w.addEventListener('wheel',(e)=>{cur.fov=Math.max(35,Math.min(90,cur.fov+Math.sign(e.deltaY)*2));apply();changed();},{passive:true});w.addEventListener('resize',()=>setTimeout(apply,80));
+  setInterval(()=>{if(busy)pull();},90);apply();},300);
+pick(cur);
+</script></body></html>

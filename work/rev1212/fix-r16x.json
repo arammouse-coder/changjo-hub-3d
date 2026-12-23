@@ -1,0 +1,92 @@
+[
+ {
+  "id": "b1_hidden",
+  "raw": true,
+  "images": [
+   "generated/rev1212/img/b1_hidden_nano-banana-3_r16.png",
+   "generated/rev1212/3d/b1_hidden.png"
+  ],
+  "prompt": "Edit Image 1. Keep every pixel of it unchanged - camera, crop, objects, characters, materials, floor, light - except what is listed here. Image 2 is the 3D design view of exactly the same scene and is the truth. Change only: (1) the ceiling has NO light panels at all: remove all rectangular ceiling lights, leave one smooth plain warm-white plaster ceiling; (2) remove the small pink figure inside the red arch: through the arch only the empty cave with its walnut floor, terracotta wall and yellow and mint arches as in Image 2; (3) remove the small window in the back wall: it is plain walnut veneer above and plain red lacquer below. Photorealistic. No new objects, no people, no text added."
+ },
+ {
+  "id": "b1_door_open",
+  "raw": true,
+  "images": [
+   "generated/rev1212/img/b1_door_open_nano-banana-3_r16.png",
+   "generated/rev1212/3d/b1_door_open.png"
+  ],
+  "prompt": "Edit Image 1. Keep every pixel of it unchanged - camera, crop, objects, characters, materials, floor, light - except what is listed here. Image 2 is the 3D design view of exactly the same scene and is the truth. Change only: (1) remove the pink figure standing in the open doorway: through the opening only the plain cream floor, the tomato-red bookcase with one round hole and plain white and walnut walls are seen, as in Image 2; (2) the painted bands on the stair at the right edge are cobalt blue, mustard and white blocks, and the window above that stair has soft transparent yellow film at its left bay. Photorealistic. No new objects, no people, no text added."
+ },
+ {
+  "id": "b1_ext",
+  "raw": true,
+  "images": [
+   "generated/rev1212/img/b1_ext_nano-banana-3_r16.png",
+   "generated/rev1212/3d/b1_ext.png"
+  ],
+  "prompt": "Edit Image 1. Keep every pixel of it unchanged - camera, crop, objects, characters, materials, floor, light - except what is listed here. Image 2 is the 3D design view of exactly the same scene and is the truth. Change only: seen through the glazed double door at the right, the counter has a light CREAM plaster body with a cobalt-blue top, as in Image 2, not dark wood. The small gap between the two words of the hanging sign holds a little open book with cream pages and a cobalt cover. Photorealistic. No new objects, no people, no text added."
+ },
+ {
+  "id": "b1_tunnel_in",
+  "raw": true,
+  "images": [
+   "generated/rev1212/img/b1_tunnel_in_nano-banana-3_r16.png",
+   "generated/rev1212/3d/b1_tunnel_in.png"
+  ],
+  "prompt": "Edit Image 1. Keep every pixel of it unchanged - camera, crop, objects, characters, materials, floor, light - except what is listed here. Image 2 is the 3D design view of exactly the same scene and is the truth. Change only: (1) the floor inside the tunnel is warm walnut planks running along it, as in Image 2; (2) the window seen far behind through the large blue ring has an even soft transparent violet film. Photorealistic. No new objects, no people, no text added."
+ },
+ {
+  "id": "b1_entry",
+  "raw": true,
+  "images": [
+   "generated/rev1212/img/b1_entry_nano-banana-3_r16.png",
+   "generated/rev1212/3d/b1_entry.png"
+  ],
+  "prompt": "Edit Image 1. Keep every pixel of it unchanged - camera, crop, objects, characters, materials, floor, light - except what is listed here. Image 2 is the 3D design view of exactly the same scene and is the truth. Change only: (1) remove the extra large wooden hill-shaped bookcase on the right, the big round rug in the foreground with its red, yellow, white and blue cushions, the wooden corner at the bottom right edge and the single white globe lamp hanging at the top centre. Where they stood there is only empty smooth light-grey floor, the plain white wall with the closed white door, and ceiling, as in Image 2. Exactly TWO low hill bookcases remain, at the left and centre. (2) the tall stair windows far behind have soft transparent film: yellow on the left one, violet on the right one. Photorealistic. No new objects, no people, no text added."
+ },
+ {
+  "id": "b1_entryB",
+  "raw": true,
+  "images": [
+   "generated/rev1212/img/b1_entryB_nano-banana-3_r16.png",
+   "generated/rev1212/3d/b1_entryB.png"
+  ],
+  "prompt": "Edit Image 1. Keep every pixel of it unchanged - camera, crop, objects, characters, materials, floor, light - except what is listed here. Image 2 is the 3D design view of exactly the same scene and is the truth. Change only the glass of the tall stair windows at the right: the panes carry an even, soft, transparent colour film - rose pink at far left, then orange, then yellow on the widest bay - trees still visible through the tint, as in Image 2, with a faint coloured glow on the white pillar beside them. Frames stay dark grey, stairs unchanged. Photorealistic. No new objects, no people, no text added."
+ },
+ {
+  "id": "f1_curation",
+  "raw": true,
+  "images": [
+   "generated/rev1212/img/f1_curation_nano-banana-3_r16.png",
+   "generated/rev1212/3d/f1_curation.png"
+  ],
+  "prompt": "Edit Image 1. Keep every pixel of it unchanged - camera, crop, objects, characters, materials, floor, light - except what is listed here. Image 2 is the 3D design view of exactly the same scene and is the truth. Change only the window glass at the far left behind the tables: those panes have soft transparent film, orange and then violet, trees visible through the tint, as in Image 2. Photorealistic. No new objects, no people, no text added."
+ },
+ {
+  "id": "b1_cave_in",
+  "raw": true,
+  "images": [
+   "generated/rev1212/img/b1_cave_in_nano-banana-3_r16.png",
+   "generated/rev1212/3d/b1_cave_in.png"
+  ],
+  "prompt": "Edit Image 1. Keep every pixel of it unchanged - camera, crop, objects, characters, materials, floor, light - except what is listed here. Image 2 is the 3D design view of exactly the same scene and is the truth. Change only: (1) the ceiling is a clean clear sunny yellow plaster, not brown; (2) the tall panels at the right edge are smooth matt terracotta-orange plaster, not wood; (3) the right back window is one fixed pane of glass without any divided sash. Photorealistic. No new objects, no people, no text added."
+ },
+ {
+  "id": "b1_photo",
+  "raw": true,
+  "images": [
+   "generated/rev1212/img/b1_photo_nano-banana-3_r16.png",
+   "generated/rev1212/3d/b1_photo.png"
+  ],
+  "prompt": "Edit Image 1. Keep every pixel of it unchanged - camera, crop, objects, characters, materials, floor, light - except what is listed here. Image 2 is the 3D design view of exactly the same scene and is the truth. Change only: the small round porthole right of the blue ring has soft transparent MINT green glass, as in Image 2. Photorealistic. No new objects, no people, no text added."
+ },
+ {
+  "id": "b1_new1",
+  "raw": true,
+  "images": [
+   "work/rev1212/tmp/b1_new1_smooth.png",
+   "generated/rev1212/img/b1_hidden_nano-banana-3_r16x.png"
+  ],
+  "prompt": "Turn Image 1, a 3D design view, into a real interior photograph with exactly the same camera, crop, objects and colours. Image 2 is a finished photograph of the same room: take wood, red lacquer, floor, light and the fur of the big figure from it. The figure is covered in smooth short velvet-like plush in ONE flat solid pink, like a soft toy - no print, no pattern. Its shape, pose, teal pixel-edged patches, magenta wings, face and book stay exactly as in Image 1. Plain plaster ceiling without light panels. Photorealistic. No new objects, no people, no text added."
+ }
+]

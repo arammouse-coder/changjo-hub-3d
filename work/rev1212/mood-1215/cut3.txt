@@ -1,0 +1,19 @@
+Photorealistic interior architectural photograph, 16:9, daytime, soft even light. Camera just inside the main entrance, eye height 1.5 m, 24 mm lens, looking west down a 24 m long, 8.5 m wide hall, verticals straight.
+
+SPACE: the arrival hall of a one-tone white-and-steel library that borrows the grammar of a restaurant. Flat ceiling at 3.5 m.
+
+RIGHT SIDE: a 16 m long, 3.0 m high bookcase wall in matte white powder-coated steel, densely packed with books from end to end, a thin warm light line under every shelf so the whole wall glows softly. It stops 0.5 m below the ceiling. The book spines are the only multicolour element. Slim mirror-stainless bookends.
+
+CENTRE: one 8.4 m long, 1.0 m wide, standing-height (0.9 m) table running away from the camera. Deep red satin glass top with a thin stainless edge, on slender brushed-stainless legs, open underneath. On it, a single tidy row of flat white rectangular trays, each presenting exactly one book cover-up, with generous spacing.
+
+CEILING (keep exactly): ordinary matte-white acoustic-panel ceiling with a regular layout of recessed 600x600 mm square LED panel lights, small round air diffusers and sprinkler heads. Nothing hangs from it. Directly above the long table, one crisp rectangular recess 11 m x 3.3 m and 0.3 m deep: its top is an even, softly glowing white luminous surface like a skylight, its four inner side faces are deep red satin lacquer forming a thin red rim, with a thin stainless trim around the opening.
+
+LEFT FOREGROUND: a slim brushed-stainless host stand with a neat stack of flat white trays. LEFT DISTANCE: the hall opens to a second wing where a deep red ceiling recess glows above a long steel bar, small in the frame. FAR END: a steel mesh railing around a stair opening.
+
+FLOOR: pale warm-grey seamless floor with a satin sheen softly reflecting the bookcase light. In the very foreground, a strip of deep red seamless floor at the threshold.
+
+PALETTE: warm white #F3F1EC, ceiling white #F0F0EE, hairline stainless #B8BBBD, lacquer red #C4221B (horizontal surfaces only), pale grey floor #E4E2DD, light glow #FFF1DC (3000 K).
+LIGHT: light comes from the luminous recess, the bookcase shelves and distant daylight on the left. Calm, bright, no dramatic shadows.
+STYLE: real architectural photography, natural exposure, true material grain, no CGI gloss.
+
+NEGATIVE: no people, no logos, no brand names, no signage, no readable text on book spines or anywhere, no food, no dishes, no cutlery, no plants, no rocks, no retro props, no neon, no globe bulbs, no patterned floor, no tiles, no grid lightboxes, no wood, no brass, no second accent colour, no pendant lights or anything hanging from the ceiling, no red walls, no red columns, no red shelving, no screens, no clutter, no warped or melted geometry, no fisheye distortion.

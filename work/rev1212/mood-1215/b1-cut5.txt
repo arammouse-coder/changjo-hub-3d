@@ -1,0 +1,15 @@
+Edit the attached photograph of a basement stair hall. Produce one photorealistic interior architectural photograph, 16:9, same camera position, same lens, verticals straight.
+
+KEEP EXACTLY (architecture must not change): the white square columns, the black steel stair with wire-mesh balustrade and its position, the upper landing and upper flight, the tall glass curtain wall with dark mullions and the plaza and trees outside, the flat white ceilings, the room proportions. Keep the stair hall's colour point: the tinted colour film on some glass panes and the flat coloured bands running down the stair treads (yellow, cobalt blue, pink, cream).
+
+CHANGE 1, the shell becomes a calm gallery: replace all walnut wood wall panels with plain warm-white matte painted wall. Replace the floor with seamless pale warm-grey resin with a soft satin reflection. Remove the white footprints on the floor. Remove the wooden furniture pieces at the left and right edges of the frame; leave plain white wall there.
+
+CHANGE 2, the colour story continues indirectly: at the foot of the stair the coloured tread bands do not end in arrow blocks. They merge and thin out into ONE single flat matte coral-pink painted ribbon with soft organic curved edges, which flows away across the grey floor toward the left foreground. No arrows. In addition, daylight through the tinted glass throws soft, pale patches of coloured light (rose, amber, violet) onto the white wall and the grey floor, like coloured shadows.
+
+CHANGE 3, the low space under the stair landing: remove the terracotta arched wall and the wooden floor. Under the landing is now an open, low white niche, a quiet reading hollow. Its soffit and walls are warm white. Its floor is a landscape of low quilted cushion islands with soft organic outlines, stacked 10 to 40 cm high, all in one pale warm-grey wool with concentric contour-line stitching, tone-on-tone. The coloured light patches from the tinted glass fall across these grey cushions, so the colour arrives only as light. Along the back wall a shallow white ledge holds picture books cover-out. In the back wall of the niche there is one small arched secret door, only 1.2 m high, flush and white like the wall, standing slightly ajar with warm tangerine light glowing out of the gap; next to it at 0.9 m height a short row of four small round white doorbell buttons, exactly one glowing coral.
+
+PALETTE: warm white #F3F1EC, pale grey floor #DEDCD7, cushion grey #CFCBC4, coral ribbon #F0806F, tangerine glow #E0662A, black steel #2B2D2F.
+LIGHT: soft natural daylight from the glazing, calm low interior light, no blown highlights, no black shadows.
+STYLE: real interior photography for a design magazine, natural exposure, fine material grain, slight sensor noise, no CGI gloss.
+
+NEGATIVE: no people, no text, no letters, no arrows, no signage, no exit signs, no cartoon characters, no mascots, no footprints, no wood panels, no terracotta wall, no scattered toys, no bean bags, no patterned rugs, no pastel rainbow furniture, no neon, no plants inside, no warped or melted geometry.

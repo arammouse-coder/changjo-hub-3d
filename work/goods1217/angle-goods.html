@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>앵글 · 가구 배치 — 2F 굿즈 추가 안</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Pretendard,'Malgun Gothic',sans-serif;color:#1b1a18;background:#f1eee8;font-size:14px}
+body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,42vh) minmax(0,1fr);height:100vh}
+header{grid-column:1/3;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #ddd7cc;flex-wrap:wrap}
+header b{font-size:17px;margin-right:6px}header .sp{flex:1}
+button{font:inherit;padding:8px 13px;border:1px solid #c9c2b5;background:#fff;border-radius:7px;cursor:pointer;color:inherit}button:hover{background:#f6f2ea}
+button.on{background:#1b1a18;color:#fff;border-color:#1b1a18}button.go{background:#d9401f;border-color:#d9401f;color:#fff;font-weight:700}
+#plan{grid-column:1/3;border-bottom:1px solid #ddd7cc;position:relative;overflow:hidden;border-right:1px solid #ddd7cc;background:#fbfaf7;touch-action:none}
+#plan>svg{width:100%;height:100%;display:block;user-select:none}
+#side{display:flex;flex-direction:column;min-height:0;min-width:0}#right{display:flex;flex-direction:column;min-height:0;min-width:0}
+#right{background:#222;align-items:center;justify-content:center}#shot{position:relative;height:100%;max-width:100%;aspect-ratio:16/9;background:#222}
+#shot iframe,#shot img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}#shot img{display:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#222;text-align:center;line-height:1.7}
+#ctl{padding:10px 14px;background:#fff;border-bottom:1px solid #ddd7cc;flex:none}
+#ctl h2{margin:0 0 8px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.row label{display:flex;gap:7px;align-items:center;flex:1 1 150px}.row input[type=range]{flex:1;min-width:60px}
+.row output{width:52px;text-align:right;font-variant-numeric:tabular-nums}
+#btns{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+#list{overflow:auto;padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;align-content:start;grid-auto-rows:max-content;flex:1;min-height:0}
+.c{border:2px solid transparent;background:#fff;border-radius:8px;overflow:hidden;cursor:pointer;padding:0;text-align:left;display:block}
+.c.sel{border-color:#d9401f}.c.off{opacity:.42}.c span.t{display:block;padding:5px 8px 2px;font-size:12.5px;line-height:1.35}
+.c small{display:block;padding:0 8px 6px;color:#b23a1c;font-size:12px}.c small.ok{color:#4c7a3a}
+#msg{font-size:13px;color:#4c7a3a}
+.hint{color:#6b6558;font-size:13px}
+#fctl{padding:9px 14px;background:#fff7f0;border-bottom:1px solid #ecd9c8;flex:none;display:flex;gap:7px;flex-wrap:wrap;align-items:center}#fctl b{font-size:15px;margin-right:4px}#fctl span{color:#8a5a37;font-size:13px;font-variant-numeric:tabular-nums;margin-right:auto}#fctl button{padding:6px 11px}#fctl button:disabled{opacity:.4;cursor:default}
+</style></head><body>
+<header><b>2F 굿즈 추가 안 · 앵글과 가구 배치</b>
+<span class="hint"><b style="font-size:13px;color:#1f5fae;margin:0">번호 점 = 카메라</b> 끌어서 이동, 흰 손잡이로 회전 · <b style="font-size:13px;color:#c4561a;margin:0">네모 = 가구</b> 끌어서 이동, 누르면 나오는 주황 손잡이로 회전(15°씩, Shift 는 1°씩) · 화살표 키 5cm</span><span class="sp"></span><span id="msg"></span>
+<button class="go" id="done">이 앵글 · 배치로 확정</button></header>
+<div id="plan"><svg id="ov" xmlns="http://www.w3.org/2000/svg"><g id="bG"><!--PLAN--></g><g id="furn"></g><g id="cams"></g></svg></div>
+<div id="right"><div id="shot"><iframe id="v" src="/view?blind=up"></iframe><div id="wait">3D 여는 중…<br>30초쯤 걸립니다</div></div></div><div id="side">
+<div id="ctl"><h2><span id="name"></span></h2><div class="row">
+<label>카메라 높이<input type="range" id="h" min="0.4" max="2.6" step="0.05"><output></output></label>
+<label>위아래<input type="range" id="tilt" min="-0.9" max="0.5" step="0.01"><output></output></label>
+<label>넓게 보기<input type="range" id="fov" min="35" max="90" step="1"><output></output></label></div>
+<div id="btns"><button id="reset">처음 앵글로</button><button id="keep"></button><button id="add">여기에 새 카메라</button></div></div>
+<div id="fctl"><b id="fname"></b><span id="finfo"></span><button id="fl">↺ 15°</button><button id="fr">↻ 15°</button><button id="f90">90° 돌리기</button><button id="foff">빼기</button><button id="fre">처음 자리로</button><button id="undo">되돌리기</button><button id="fall">가구 전체 처음으로</button></div>
+<div id="list"></div></div>
+<script>
+/*DATA*/
+const $=(s)=>document.querySelector(s),NS='http://www.w3.org/2000/svg',clone=(o)=>JSON.parse(JSON.stringify(o));
+const S=clone(CUTS);if(SAVED)for(const s of SAVED.cuts||[]){const c=S.find((k)=>k.id===s.id);if(c)Object.assign(c,s);else S.push(s);}
+let cur=S[0],app=null,ready=false,tm=0;const FLOOR=5.409;
+const PAD=[20,14,20,14];
+{const s=$('#bG svg'),V=VIEW;s.setAttribute('width',(V.x1-V.x0)*V.s);s.setAttribute('height',(V.y1-V.y0)*V.s);}
+const X=(x)=>(x-VIEW.x0)*VIEW.s,Y=(y)=>(VIEW.y1-y)*VIEW.s;
+const look=(c)=>[c.x+3.5*Math.cos(c.a),c.y+3.5*Math.sin(c.a)];
+const near=(a,b)=>{if(a===b||!a.keep||!b.keep)return false;let d=Math.abs(a.a-b.a)%(2*Math.PI);d=Math.min(d,2*Math.PI-d);const p=look(a),q=look(b);return d<0.75&&Math.hypot(p[0]-q[0],p[1]-q[1])<3.2;};
+const dup=(c)=>S.filter((k)=>near(c,k));
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+function drawPlan(){
+  const V=VIEW,P=PAD,w=(V.x1-V.x0)*V.s,h=(V.y1-V.y0)*V.s;
+  $('#ov').setAttribute('viewBox',[-P[0],-P[1],w+P[0]+P[2],h+P[1]+P[3]].join(' '));
+  const g=$('#cams');g.textContent='';const list=[...S].sort((a,b)=>(a===cur)-(b===cur)),u=w/1500,
+  num=(c)=>S.indexOf(c)+1;
+  for(const c of list){
+    const on=c===cur,R=(on?3.2:1.7)*V.s,half=Math.atan(Math.tan(c.fov*Math.PI/360)*16/9),cx=X(c.x),cy=Y(c.y),pt=(a,r)=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];
+    const[ax,ay]=pt(c.a-half,R),[bx,by]=pt(c.a+half,R),col=!c.keep?'#8b867b':dup(c).length?'#d9401f':'#1f5fae';
+    el('path',{d:`M${cx} ${cy}L${ax} ${ay}A${R} ${R} 0 0 0 ${bx} ${by}Z`,fill:col,'fill-opacity':on?.3:c.keep?.12:.04,stroke:col,'stroke-opacity':on?.9:.45,'stroke-width':(on?2:1)*u,'pointer-events':'none'},g);
+    const d=el('g',{style:'cursor:grab',opacity:c.keep?1:.5},g);el('circle',{cx,cy,r:(on?15:11)*u,fill:on?col:'#fff',stroke:col,'stroke-width':2.5*u},d);
+    const t=el('text',{x:cx,y:cy+4.5*u,'text-anchor':'middle','font-size':12.5*u,'font-weight':800,fill:on?'#fff':col,'pointer-events':'none'},d);t.textContent=num(c);
+    d.addEventListener('pointerdown',(e)=>{e.preventDefault();e.stopPropagation();if(cur!==c){pick(c);}drag(e,'move');});
+    if(on){const[hx,hy]=pt(c.a,R*.8);el('line',{x1:cx,y1:cy,x2:hx,y2:hy,stroke:col,'stroke-width':2*u,'pointer-events':'none'},g);
+      const k=el('circle',{cx:hx,cy:hy,r:13*u,fill:'#fff',stroke:col,'stroke-width':3*u,style:'cursor:grab'},g);k.addEventListener('pointerdown',(e)=>{e.preventDefault();e.stopPropagation();drag(e,'turn');});}
+  }
+}
+// ── 가구: 자리 · 각도 · 빼기
+const PL=clone((SAVED&&SAVED.place)||PLACE0||{}),undo=[];let fcur=null;const D15=Math.PI/12;
+const mid=(f)=>({u:(f.box[0]+f.box[1])/2,v:(f.box[2]+f.box[3])/2,r:0,off:false}),fp=(f)=>({...mid(f),...PL[f.id]});
+const rect=(u,v,w,d,r)=>{const c=Math.cos(r),s=Math.sin(r);return[[-w,-d],[w,-d],[w,d],[-w,d]].map(([x,y])=>[u+x*c-y*s,v+x*s+y*c]);};
+const poly=(f,m=0)=>{const p=fp(f);return rect(p.u,p.v,(f.box[1]-f.box[0])/2-m,(f.box[3]-f.box[2])/2-m,p.r);};
+const hitP=(A,B)=>{for(const Q of[A,B])for(let i=0;i<4;i++){const a=Q[i],b=Q[(i+1)%4],n=[a[1]-b[1],b[0]-a[0]],pr=(P)=>P.map((p)=>p[0]*n[0]+p[1]*n[1]),x=pr(A),y=pr(B);if(Math.max(...x)<=Math.min(...y)||Math.max(...y)<=Math.min(...x))return false;}return true;};
+const under=(a,b)=>{const t=(x)=>/^(table|cart|seat)/.test(x.id),z=(x)=>/^table/.test(x.id);return t(a)&&t(b)&&z(a)!==z(b);}; // 수납장 · 벤치는 작업대 밑에 들어가도 된다
+const clash=(f)=>{if(fp(f).off)return false;const A=poly(f,.02);return FIX.some((b)=>hitP(A,rect((b[0]+b[1])/2,(b[2]+b[3])/2,(b[1]-b[0])/2,(b[3]-b[2])/2,0)))||ITEMS.some((g)=>g!==f&&!fp(g).off&&!under(f,g)&&hitP(A,poly(g,.02)));};
+const push3d=(f)=>{if(!ready)return;const p=fp(f);$('#v').contentWindow.GOODS.move(f.id,p.u,p.v,p.r,p.off);};
+const keepU=()=>{undo.push(JSON.stringify(PL));if(undo.length>60)undo.shift();};
+const setF=(f,o)=>{PL[f.id]={...fp(f),...o};push3d(f);drawF();};
+const norm=(r)=>{r%=2*Math.PI;if(r>Math.PI)r-=2*Math.PI;if(r<=-Math.PI)r+=2*Math.PI;return Math.abs(r)<1e-6?0:r;};
+function drawF(){
+  const g=$('#furn');g.textContent='';const u=(VIEW.x1-VIEW.x0)*VIEW.s/1500,P=(q)=>q.map(([x,y])=>X(x).toFixed(1)+','+Y(y).toFixed(1)).join(' ');
+  const z=(f)=>f===fcur?3:/^(cart|seat)/.test(f.id)?2:1;
+  for(const f of[...ITEMS].sort((a,b)=>z(a)-z(b))){
+    const p=fp(f),q=poly(f),on=f===fcur,bad=clash(f),e=el('g',{style:'cursor:move',opacity:p.off?.35:1},g);
+    el('polygon',{points:P(q),fill:bad?'#ffd9cf':/^seat/.test(f.id)?'#f5b98f':on?'#ffe9d6':'#fff',stroke:bad?'#d9201f':on?'#e35f1b':'#6f6b62','stroke-width':(on?2.6:1.4)*u,'stroke-dasharray':p.off?'5 4':'none'},e);
+    const k={'+v':[2,3],'-v':[0,1],'+u':[1,2],'-u':[3,0]}[f.front];if(k)el('line',{x1:X(q[k[0]][0]),y1:Y(q[k[0]][1]),x2:X(q[k[1]][0]),y2:Y(q[k[1]][1]),stroke:'#e35f1b','stroke-width':3.5*u,'pointer-events':'none'},e);
+    const w=f.box[1]-f.box[0],d=f.box[3]-f.box[2],L=Math.max(w,d),big=L>1&&!/^store/.test(f.id);if(big||on){let a=-(p.r+(d>w?Math.PI/2:0))*180/Math.PI;a=((a%180)+180)%180;if(a>90)a-=180;const fs=Math.min(13,Math.max(8.5,L*46/(f.name.length+1)))*u,t=el('text',{x:X(p.u),y:Y(p.v),'text-anchor':'middle','dominant-baseline':'central','font-size':fs,'font-weight':700,fill:'#3a3833','pointer-events':'none',transform:'rotate('+a.toFixed(1)+' '+X(p.u)+' '+Y(p.v)+')'},e);t.textContent=f.name;}
+    e.addEventListener('pointerdown',(ev)=>{ev.preventDefault();ev.stopPropagation();fcur=f;drawF();dragF(ev,'move');});
+    if(on&&!p.off){const r=Math.max(w,d)/2+.55,hx=p.u+Math.cos(p.r)*r,hy=p.v+Math.sin(p.r)*r;el('line',{x1:X(p.u),y1:Y(p.v),x2:X(hx),y2:Y(hy),stroke:'#e35f1b','stroke-width':1.6*u,'stroke-dasharray':'4 3','pointer-events':'none'},g);
+      const h=el('circle',{cx:X(hx),cy:Y(hy),r:12*u,fill:'#e35f1b',stroke:'#fff','stroke-width':2.5*u,style:'cursor:grab'},g);h.addEventListener('pointerdown',(ev)=>{ev.preventDefault();ev.stopPropagation();dragF(ev,'turn');});}
+  }
+  const n=ITEMS.filter(clash).length,p=fcur&&fp(fcur);$('#fname').textContent=fcur?fcur.name:'가구';
+  $('#finfo').textContent=fcur?(Math.round(norm(p.r)*180/Math.PI)+'°'+(p.off?' · 뺀 가구':clash(fcur)?' · 벽이나 다른 가구와 겹침':'')):n?'빨간 가구 '+n+'개가 벽이나 다른 가구와 겹칩니다':'평면에서 가구를 누르세요';
+  for(const b of['fl','fr','f90','foff','fre'])$('#'+b).disabled=!fcur;$('#undo').disabled=!undo.length;$('#foff').textContent=p&&p.off?'다시 넣기':'빼기';
+}
+function dragF(e0,kind){
+  const at=(e)=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('#ov').getScreenCTM().inverse()),V=VIEW;return[p.x/V.s+V.x0,V.y1-p.y/V.s];},f=fcur,o=fp(f),[x0,y0]=at(e0);let moved=false;$('#v').style.pointerEvents='none';
+  const mv=(e)=>{const[x,y]=at(e);if(!moved){if(Math.hypot(x-x0,y-y0)<.04)return;moved=true;keepU();}
+    if(kind==='move')setF(f,{u:Math.round((o.u+x-x0)*20)/20,v:Math.round((o.v+y-y0)*20)/20});else{const st=e.shiftKey?Math.PI/180:D15;setF(f,{r:norm(Math.round(Math.atan2(y-o.v,x-o.u)/st)*st)});}};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);$('#v').style.pointerEvents='';if(moved)changed();};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);
+}
+const actF=(o)=>{if(!fcur)return;keepU();const p=fp(fcur);setF(fcur,o(p));changed();};
+$('#plan').addEventListener('pointerdown',()=>{if(fcur){fcur=null;drawF();}});
+$('#fl').onclick=()=>actF((p)=>({r:norm(p.r+D15)}));$('#fr').onclick=()=>actF((p)=>({r:norm(p.r-D15)}));$('#f90').onclick=()=>actF((p)=>({r:norm(p.r+Math.PI/2)}));
+$('#foff').onclick=()=>actF((p)=>({off:!p.off}));$('#fre').onclick=()=>actF(()=>mid(fcur));
+const back=(j)=>{for(const k in PL)delete PL[k];Object.assign(PL,j);ITEMS.forEach(push3d);drawF();changed();};
+$('#undo').onclick=()=>{if(undo.length)back(JSON.parse(undo.pop()));};$('#fall').onclick=()=>{keepU();back({});};
+addEventListener('keydown',(e)=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();$('#undo').click();return;}
+  if(!fcur||e.target.type==='range')return;const d={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.code];if(d){e.preventDefault();actF((p)=>({u:+(p.u+d[0]).toFixed(3),v:+(p.v+d[1]).toFixed(3)}));}});
+function drag(e0,kind){
+  const at=(e)=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('#ov').getScreenCTM().inverse()),V=VIEW;return[p.x/V.s+V.x0,V.y1-p.y/V.s];};
+  const c=cur,[x0,y0]=at(e0),ox=c.x-x0,oy=c.y-y0;let moved=false;$('#v').style.pointerEvents='none';
+  const mv=(e)=>{const[x,y]=at(e);if(kind==='move'){if(!moved&&Math.hypot(x-x0,y-y0)<.06)return;moved=true;c.x=x+ox;c.y=y+oy;}else c.a=Math.atan2(y-c.y,x-c.x);drawPlan();apply();};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);$('#v').style.pointerEvents='';changed();};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);
+}
+function apply(){ // 3D 화면을 지금 카메라로 (세로선이 곧은 렌즈 시프트까지 최종 컷과 같게)
+  if(!ready)return;const c=cur,F=FLOOR,p=[c.x,F+c.h,-c.y];
+  app.setCam(p,{target:[p[0]+Math.cos(c.a),p[1],p[2]-Math.sin(c.a)],fov:c.fov});shift();
+}
+function shift(){const w=$('#v').contentWindow,W=w.innerWidth,H=w.innerHeight,cam=app.camera;cam.setViewOffset(W,H,0,-cur.tilt/Math.tan(cur.fov*Math.PI/360)*H/2,W,H);}
+function panel(){
+  const c=cur;$('#name').textContent=(S.indexOf(c)+1)+'. '+c.title;
+  for(const k of['h','tilt','fov']){$('#'+k).value=c[k];$('#'+k).nextElementSibling.value=k==='h'?c.h.toFixed(2)+' m':k==='fov'?Math.round(c.fov)+'°':Math.round(Math.atan(c.tilt)*57.3)+'°';}
+  $('#keep').textContent=c.keep?'이 컷 빼기':'다시 넣기';
+}
+function list(){
+  const L=$('#list');L.textContent='';S.forEach((c,i)=>{const b=document.createElement('button');b.className='c'+(c===cur?' sel':'')+(c.keep?'':' off');
+    const d=dup(c).map((k)=>S.indexOf(k)+1);b.innerHTML='<span class="t"></span><small></small>';
+    b.children[0].textContent=(i+1)+'. '+c.title;
+    b.children[1].textContent=!c.keep?'뺀 컷':d.length?d.join(' · ')+'번과 겹침':c.isNew?'새 컷':'';b.onclick=()=>pick(c);L.appendChild(b);});
+}
+function pick(c){cur=c;drawPlan();panel();list();apply();}
+function changed(){drawPlan();panel();list();clearTimeout(tm);tm=setTimeout(()=>send('/save').then((ok)=>{$('#msg').textContent=ok?'저장됨':'저장 실패 — 창을 닫지 말고 알려 주세요';}),400);}
+const send=(u)=>fetch(u,{method:'POST',body:JSON.stringify({at:new Date().toISOString(),cuts:S,place:PL})}).then((r)=>r.ok).catch(()=>false);
+for(const k of['h','tilt','fov'])$('#'+k).oninput=(e)=>{cur[k]=+e.target.value;apply();changed();};
+$('#reset').onclick=()=>{const o=CUTS.find((c)=>c.id===cur.id);if(o){Object.assign(cur,clone(o));apply();changed();}};
+$('#keep').onclick=()=>{cur.keep=!cur.keep;changed();};
+$('#add').onclick=()=>{let n=1;while(S.some((c)=>c.id==='g_new'+n))n++;const c={...clone(cur),id:'g_new'+n,title:'새 카메라 '+n,isNew:true,keep:true,x:cur.x+.6};S.push(c);pick(c);changed();};
+$('#done').onclick=async()=>{const ok=await send('/done');$('#msg').textContent=ok?'확정했습니다. 이 앵글과 배치로 이미지를 만듭니다.':'저장 실패 — 창을 닫지 말고 알려 주세요';};
+// 3D 화면에서 직접 끌거나 WASD 로 움직여도 평면에 따라온다
+const wait=setInterval(()=>{const w=$('#v').contentWindow;if(!w||!w.__ready||!w.__app)return;clearInterval(wait);app=w.__app;ready=true;$('#wait').remove();
+  const D=w.document,st=D.createElement('style');st.textContent='#ui,#loading{display:none!important}';D.head.appendChild(st);
+  let busy=0;const pull=()=>{const p=app.camera.position,F=FLOOR,y=app.yaw;cur.x=p.x;cur.y=-p.z;cur.h=p.y-F;cur.a=Math.atan2(Math.cos(y),-Math.sin(y));drawPlan();};
+  const end=()=>{if(!busy)return;busy=0;pull();cur.tilt=Math.max(-.9,Math.min(.5,cur.tilt+Math.tan(app.camera.rotation.x)));apply();changed();};
+  const down=new Set();w.addEventListener('pointerdown',()=>{busy=1;});w.addEventListener('pointerup',()=>{if(!down.size)end();});
+  w.addEventListener('keydown',(e)=>{if(e.code==='KeyL')return;down.add(e.code);busy=1;});w.addEventListener('keyup',(e)=>{down.delete(e.code);if(!down.size)setTimeout(end,60);});
+  w.addEventListener('wheel',(e)=>{cur.fov=Math.max(35,Math.min(90,cur.fov+Math.sign(e.deltaY)*2));apply();changed();},{passive:true});w.addEventListener('resize',()=>setTimeout(apply,80));
+  setInterval(()=>{if(busy)pull();},90);ITEMS.forEach(push3d);apply();},300);
+pick(cur);drawF();
+</script></body></html>

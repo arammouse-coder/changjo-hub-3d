@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>콘텐츠라이브러리&amp;숍 — 서울창조산업허브</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #eef1f2; font-family: 'SUIT', 'Pretendard', 'Malgun Gothic', sans-serif; }
+    canvas { display: block; }
+    #ui { position: fixed; left: 24px; top: 20px; color: #222; max-width: 320px; }
+    #ui .label { font-size: 10px; letter-spacing: 0.12em; color: #666; }
+    #ui h1 { margin: 2px 0 10px; font-size: 20px; font-weight: 800; color: #111; }
+    #ui .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    #ui button { border: 0; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; background: rgba(255,255,255,0.88); color: #222; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    #ui button:hover { background: #1CA9FC; color: #fff; }
+    #cuts { display: flex; flex-direction: column; gap: 4px; max-height: 55vh; overflow-y: auto; }
+    #cuts button { text-align: left; border-radius: 8px; }
+    #ui .hint { font-size: 11px; color: #555; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div class="label">SEOUL CREATIVE INDUSTRY HUB · B1F + 1F</div>
+    <h1>콘텐츠라이브러리&amp;숍</h1>
+    <div class="row" id="views"></div>
+    <div class="row"><button id="timeBtn">낮</button></div>
+    <div id="cuts"></div>
+    <div class="hint">드래그 회전 · 휠 줌 · 우클릭 이동 · WASD/QE 이동(Shift 빠르게)</div>
+  </div>
+  <script type="module" src="/src/library/main.js"></script>
+</body>
+</html>

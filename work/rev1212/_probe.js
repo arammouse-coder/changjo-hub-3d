@@ -1,0 +1,5 @@
+﻿(() => { const { THREE, scene, info } = window.__app; scene.updateMatrixWorld(true); const out = { glass: [], alu: [], hm: [] };
+ for (const n of ['B1Group','F1Group','StairGroup','ExteriorGroup']) info.groups[n].traverse((o) => { if (!o.isMesh || !o.userData.model) return; const b = o.userData.model.bbox, nm = [].concat(o.material).map((m) => m.name).join(); const W = b[1] < 0.3 && b[0] > -1.5 && b[2] > 27 && b[3] < 37, N = b[2] > 35.3 && b[3] < 37 && b[0] > -1.5 && b[1] < 9; if ((W || N) && /glass/.test(nm)) out.glass.push([n, ...b.map((v) => +v.toFixed(2))]); });
+ const rc = new THREE.Raycaster(); const S = []; info.groups.StairGroup.traverse((o) => { if (o.isMesh && !/glass|metal/.test([].concat(o.material)[0].name) && o.parent.name !== 'stairGuard') S.push(o); });
+ for (let y = 35.4; y >= 27.6; y -= 0.3) { const r = []; for (let x = 0.15; x < 9.2; x += 0.3) { rc.set(new THREE.Vector3(x, 1.5, -y), new THREE.Vector3(0, -1, 0)); const h = rc.intersectObjects(S, false).find((q) => q.point.y < 0.05); r.push(h ? +h.point.y.toFixed(2) : null); } out.hm.push([+y.toFixed(1), ...r]); }
+ return out; })()

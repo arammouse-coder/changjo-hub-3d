@@ -1,0 +1,17 @@
+Photorealistic interior architectural photograph, 16:9. Camera at eye height 1.4 m, 24 mm tilt-shift lens, frontal one-point view, all verticals perfectly straight.
+
+SPACE: a basement-level children's content library that at first glance looks like a calm contemporary art gallery. The room is about 16 m wide and 12 m deep. Ordinary flat matte-white ceiling at only 3.0 m with a regular layout of recessed rectangular LED panel lights (dimmed low) and small round air diffusers. Two slender square white columns. Warm-white matte painted walls. Seamless pale warm-grey resin floor with a soft satin reflection. Ambient light is low and calm; objects are picked out by small narrow-beam ceiling spots, like museum exhibits.
+
+HERO, centre of the room: a thin-shelled smooth white plaster dome, 3.8 m in diameter and 2.3 m high. The shell is only 5 cm thick, visible at the openings. It has one arched doorway 1.0 m wide, level with the floor, and several round porthole openings of different sizes (20 to 70 cm) at child and adult heights. The inside is fully lined in deep tangerine wool felt and glows warmly; low quilted cushions in the same tangerine are visible through the doorway. Tight against the ceiling above the dome sits a cloud of opal white glass globe lights of mixed sizes (15 to 40 cm), softly lit.
+
+ONE COLOUR RIBBON: a single flat matte coral-pink painted band with soft organic curved edges flows across the floor from the left foreground, widens into a pool around the dome, then climbs up the right wall and continues a short way across the ceiling. It is paint only, perfectly flat, like one spilled line of colour in a white gallery.
+
+EXHIBITS: standing well apart on 8 cm high white plinths, everyday objects recast as simplified monochrome sculptures in satin warm-white lacquer, all small details smoothed away. Left: a full-size telephone booth, its interior lined in cobalt blue felt and softly lit, with a white handset. Mid-right: an arcade cabinet whose softly glowing screen shows an abstract comic panel grid without any text. Far right, set flush into the wall: a white vending machine with a lit window grid holding small books and small toys. Beside each object a tiny blank white caption plate, like a museum label.
+
+BACK WALL: a full-height white bookcase wall with gently curved, flowing shelf lines. Books are displayed sparsely, many cover-out, their covers the only small spots of colour. Three round reading niches are carved into it at low height, lined in tangerine felt.
+
+PALETTE: warm white #F3F1EC, pale grey floor #DEDCD7, coral ribbon #F0806F, tangerine felt #E0662A, cobalt #2244C0, globe glow #FFF1DC (3000 K).
+LIGHT: low warm ambient, crisp small spots on the objects, colour glow only from white light falling on coloured surfaces inside things. No blown highlights, no black shadows.
+STYLE: real interior photography for a design magazine, natural exposure, fine material grain (plaster trowel texture, felt fibre, satin lacquer), slight sensor noise, no CGI gloss.
+
+NEGATIVE: no people, no text, no letters, no signage, no exit signs, no cartoon characters, no mascots, no scattered toys, no pastel rainbow, no primary-colour blocks, no wood, no rubber mats, no bean bags, no patterned rugs, no small children's tables and chairs, no chalkboard, no neon, no vintage retro props, no brand logos, no lamps on long cords, no plants, no warped or melted geometry, no fisheye distortion.

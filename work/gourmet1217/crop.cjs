@@ -1,0 +1,1 @@
+﻿const sharp=require('G:/창조산업허브/3d-space/work/report1216/node_modules/sharp');const [,,i,o,l,t,w,h,W]=process.argv;sharp(i).extract({left:+l,top:+t,width:+w,height:+h}).resize(+W||1400).jpeg({quality:88}).toFile(o);

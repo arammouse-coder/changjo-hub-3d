@@ -1,0 +1,12 @@
+[
+  {
+    "id": "b1_entry",
+    "images": ["generated/rev1212/img/b1_entry_nano-banana-3_r12a.png", "generated/rev1212/img/b1_hall_nano-banana-3_r12.png"],
+    "prompt": "Image 1 is the picture to edit; keep its camera, layout, light and everything else exactly. Fix ONLY the east end of the plywood box tunnel on the left: remove the stack of cardboard-tube cylinders; instead its plywood face has six small round shoe holes cut flush into it (2 columns x 3 rows) next to the open arched entrance, exactly like the shoe holes in Image 2. Same birch plywood with exposed end grain as Image 2. No people."
+  },
+  {
+    "id": "f1_barfront",
+    "images": ["generated/rev1212/img/f1_barfront_nano-banana-3_r12a.png"],
+    "prompt": "Image 1 is the picture to edit; keep everything exactly. Fix ONLY the canopy words: there must be exactly one of each word, in this order from left to right: Starters, Mains, Sides, Desserts, Specials, To Go. The extra second 'Starters' panel at the right end becomes a plain glowing cream panel without text. Each word sits centered in its own panel with clean black lettering. No people."
+  }
+]

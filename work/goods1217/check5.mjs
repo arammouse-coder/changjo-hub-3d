@@ -1,0 +1,21 @@
+// 앵글 · 가구 배치 페이지 점검: 실제 마우스로 가구를 끌고 돌려 3D 와 저장까지 확인. 사용자의 angles.json · place.json 은 끝나면 되돌린다
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const W = path.dirname(fileURLToPath(import.meta.url)), r = createRequire('G:/창조산업허브/3d-space/work/report1216/'), pp = r('puppeteer-core'), out = process.argv[2];
+if (os.freemem() / 2 ** 30 < 2.2) { console.log('메모리 부족'); process.exit(2); }
+const keep = ['angles.json', 'place.json'].map((f) => [path.join(W, f), fs.existsSync(path.join(W, f)) ? fs.readFileSync(path.join(W, f)) : null]);
+const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find((f) => fs.existsSync(f));
+const b = await pp.launch({ executablePath: exe, headless: 'new', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--disable-extensions'], defaultViewport: { width: 1680, height: 950 }, protocolTimeout: 240000 }), sleep = (t) => new Promise((k) => setTimeout(k, t));
+try { const p = await b.newPage(); p.on('pageerror', (e) => console.log('오류', e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) console.log('콘솔', m.text()); });
+  const t0 = Date.now(); await p.goto('http://localhost:5215/', { waitUntil: 'domcontentloaded' }); await p.waitForFunction('ready===true', { timeout: 200000 }); console.log('준비', ((Date.now() - t0) / 1000).toFixed(0) + '초');
+  console.log('3D', JSON.stringify(await p.evaluate(() => { const w = document.querySelector('#v').contentWindow; return { ...w.__goods, warnings: w.__pl.warnings.length, rails: w.GL.rails.length, duct: w.GL.duct, list: ITEMS.length }; })));
+  console.log('처음부터 겹침', await p.evaluate(() => ITEMS.filter(clash).map((f) => f.id).join(',') || '없음'));
+  const scr = (id, turn) => p.evaluate((id, turn) => { const f = ITEMS.find((x) => x.id === id), q = fp(f), m = document.querySelector('#ov').getScreenCTM(), R = Math.max(f.box[1] - f.box[0], f.box[3] - f.box[2]) / 2 + .55, u = turn ? q.u + Math.cos(q.r) * R : q.u, v = turn ? q.v + Math.sin(q.r) * R : q.v, d = new DOMPoint(X(u), Y(v)).matrixTransform(m); return [d.x, d.y]; }, id, turn);
+  const box3 = (id) => p.evaluate((id) => { const w = document.querySelector('#v').contentWindow, T = w.__pl.THREE, it = w.GOODS.items[id]; let a = [1e9, 1e9], b = [-1e9, -1e9]; for (const m of it.meshes) { if (m.userData.ghost) continue; m.updateMatrixWorld(true); const P = m.geometry.attributes.position, v = new T.Vector3(); for (let i = 0; i < P.count; i += 3) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld); a = [Math.min(a[0], v.x), Math.min(a[1], -v.z)]; b = [Math.max(b[0], v.x), Math.max(b[1], -v.z)]; } } return [...a, ...b].map((x) => +x.toFixed(2)); }, id);
+  const drag = async (a, c) => { await p.mouse.move(...a); await p.mouse.down(); await p.mouse.move((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, { steps: 4 }); await p.mouse.move(...c, { steps: 4 }); await p.mouse.up(); };
+  for (const id of ['rack', 'seat5']) { const b0 = await box3(id), q = await scr(id); await drag(q, [q[0] + 40, q[1] - 30]); const b1 = await box3(id), h = await scr(id, 1), c = await scr(id); await drag(h, [c[0], c[1] - 90]); const b2 = await box3(id); console.log(id, '처음', b0, '옮김', b1, '돌림', b2, JSON.stringify(await p.evaluate((i) => PL[i], id))); }
+  if (out) await p.screenshot({ path: out });
+  await sleep(700); const saved = JSON.parse(fs.readFileSync(path.join(W, 'place.json'), 'utf8')); console.log('저장', Object.keys(saved).join(','), '컷', JSON.parse(fs.readFileSync(path.join(W, 'angles.json'), 'utf8')).cuts.length);
+  // 다시 열어 저장한 자리로 지어지는지(빛까지 새 자리 기준)
+  const want = await box3('rack'); await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction('ready===true', { timeout: 200000 }); console.log('다시 열기 rack', await box3('rack'), '기대', want);
+  await p.click('#fall'); await sleep(600); console.log('전체 처음으로', await box3('rack'), Object.keys(JSON.parse(fs.readFileSync(path.join(W, 'place.json'), 'utf8'))).length);
+} finally { await b.close(); for (const [f, d] of keep) d === null ? fs.rmSync(f, { force: true }) : fs.writeFileSync(f, d); console.log('사용자 파일 되돌림'); }

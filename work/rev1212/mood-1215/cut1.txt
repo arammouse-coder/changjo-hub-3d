@@ -1,0 +1,18 @@
+Photorealistic architectural photograph, 16:9, blue-hour dusk. Camera on the pavement 6 m outside the south facade, eye height 1.6 m, 28 mm tilt-shift lens, frontal one-point view, all verticals perfectly straight.
+
+SUBJECT: the ground floor of a contemporary building seen through a full-height glass curtain wall (4.0 m high, clear glass, slim dark-grey aluminium mullions at a regular rhythm, almost no reflections). Two slender square white columns stand just behind the glass, 7.9 m apart. Inside is a bright, calm, one-tone white-and-steel room that at first glance looks like an elegant restaurant during evening service, but every "dish" is a book.
+
+CEILING (keep exactly): an ordinary flat matte-white acoustic-panel ceiling at 3.5 m with a regular layout of recessed 600x600 mm square LED panel lights (dimmed) and small round air diffusers. Nothing hangs from it. The only design moment in the ceiling is one long crisp rectangular recess (13 m x 3.4 m, 0.3 m deep) directly above the bar: its inner faces are deep red satin lacquer, softly glowing from a concealed white cove light, with a thin stainless trim around the opening.
+
+LAYER 1, right behind the glass: a continuous window counter at table height (0.74 m), deep red satin glass top with a thin stainless edge, on thin brushed-stainless blade legs. A slim stainless tube rail rises from the counter and carries one long narrow lamp made of three stacked opal fins, glowing warm white, lamp underside at 1.4 m. Empty stainless cantilever chairs with off-white seats face the street. At each place, like a table setting: one flat white rectangular tray with a single open book, or a single book standing cover-out.
+LAYER 2: a clear aisle of pale warm-grey seamless floor.
+LAYER 3, the hero: an 11 m long bar island parallel to the glass, 1.05 m high, with rounded ends. Brushed hairline stainless body, deep red satin top, a raised stainless central rail carrying a neat row of flat white trays, each presenting exactly one book, under one continuous warm opal lamp line at 1.7 m. Empty stainless bar stools with off-white seats. A soft white light line under the counter. The floor under the bar is one rectangle of the same deep red, exactly mirroring the red ceiling recess above. One column passing through the middle of the bar is clad in mirror stainless.
+BACKGROUND: more white space, a softly glowing white luminous ceiling recess with a thin red inner rim, and far away a white backlit bookcase wall densely packed with books.
+
+COMPOSITION: three red horizontal lines (red floor field, red table tops, red ceiling recess) floating in a white room, framed by the dark mullions. Exterior: a neutral light-grey facade band above the glass, plain dry stone pavement, deep blue sky tone.
+
+PALETTE: warm white #F3F1EC, ceiling white #F0F0EE, hairline stainless #B8BBBD, lacquer red #C4221B (horizontal surfaces only), pale grey floor #E4E2DD, lamp glow #FFF1DC (3000 K), mullions #2B2D2F.
+LIGHT: warm interior glow against cool dusk. Red glow comes only from white light falling on red surfaces, never from coloured LEDs.
+STYLE: real architectural photography, natural exposure, fine material grain, slight sensor noise, no CGI gloss.
+
+NEGATIVE: no people, no silhouettes, no logos, no brand names, no signage, no readable text, no food, no dishes, no cutlery, no glasses, no bottles, no plants, no rocks, no retro props, no neon, no bulb letters, no checker or patterned floor, no tiles, no wood, no brass, no second accent colour, no pendant lights or anything hanging from the ceiling, no red walls, no red columns, no red chairs, no screens, no clutter, no warped or melted geometry, no fisheye distortion.

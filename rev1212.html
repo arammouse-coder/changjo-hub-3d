@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B1 상상케이브 · 1F 컬쳐고멧 — 재설정안 3D 시안</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0e12; font-family: 'Pretendard', 'Malgun Gothic', sans-serif; }
+    canvas { display: block; cursor: grab; touch-action: none; }
+    canvas:active { cursor: grabbing; }
+    #ui { position: fixed; left: 20px; top: 18px; color: #f4efe6; max-width: 300px; user-select: none; }
+    #ui .label { font-size: 10px; letter-spacing: 0.14em; opacity: 0.7; }
+    #ui h1 { margin: 2px 0 10px; font-size: 18px; font-weight: 800; }
+    #ui .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    #ui button { border: 0; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; background: rgba(255,255,255,0.9); color: #16161a; }
+    #ui button:hover, #ui button.on { background: #f2c400; }
+    #cuts { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+    #ui .hint { font-size: 11px; opacity: 0.75; margin-top: 8px; line-height: 1.5; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; color: #f4efe6; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div id="loading">골조 불러오는 중…</div>
+  <div id="ui">
+    <div class="label">SEOUL CREATIVE INDUSTRY HUB · 검토 10차</div>
+    <h1>상상케이브 · 컬쳐고멧</h1>
+    <div class="row"><button data-floor="B1">B1 상상케이브</button><button data-floor="F1">1F 컬쳐고멧</button><button id="moodBtn">무드 조명</button></div>
+    <div id="cuts"></div>
+    <div class="hint">끌어서 둘러보기 · WASD/화살표 걷기 · Shift 빠르게 · Q/E 아래·위 · L 조명 전환</div>
+  </div>
+  <script type="module" src="/src/rev1212/main.js"></script>
+</body>
+</html>

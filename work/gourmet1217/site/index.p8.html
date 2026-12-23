@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>1F 컬처고멧 3안 밑그림</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#dfe7ee}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head><body>
+<script>
+// 건물 원본 데이터(data/1F.js)는 이 PC 에 없다 → 편집 · 조명 · 가구 코드만 싣고, 빠진 기둥 · 서남쪽 유리 · 코어 벽은 아래 SHELL 에서 평면 좌표로 채운다
+window.PL={mats:[],F0:0,floor:'1F'};window.PL_INT={items:[]};window.PL_INT_CFG={redGain:1.1};
+</script>
+<script src="src/sunken_W.js"></script><script src="src/stair_B1_1F.js"></script><script src="src/finish_1F.js"></script><script src="src/lights_1F.js"></script><script src="src/edit_1F.js"></script><script src="src/deco_1F_v3.js"></script>
+<script type="module">
+import * as THREE from 'three'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const T=THREE, scene=new T.Scene(), r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(innerWidth,innerHeight); r.setPixelRatio(1); r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.05; document.body.append(r.domElement);
+scene.background=new T.Color('#dfe9f2'); const pm=new T.PMREMGenerator(r); scene.environment=pm.fromScene(new RoomEnvironment(),0.03).texture; scene.environmentIntensity=0.75;
+scene.add(new T.HemisphereLight('#ffffff','#b9b2a8',1.1)); const sun=new T.DirectionalLight('#fff4e4',0.7); sun.position.set(-8,14,10); scene.add(sun);
+const G={add:new T.Group(),ceiling:new T.Group()}; scene.add(G.add,G.ceiling);
+const std=(c,ro=0.85,me=0,o={})=>new T.MeshStandardMaterial({color:c,roughness:ro,metalness:me,...o});
+const M={wall:std('#eeece7'),ceiling:std('#efeee9'),floor:std('#cfccc4',0.5),dark:std('#2a2b2e',0.5,0.3),steel:std('#b9bdc1',0.35,0.6),glass:new T.MeshStandardMaterial({color:'#dfe9ec',transparent:true,opacity:0.12,roughness:0.05,depthWrite:false}),mesh:std('#8d9092',0.6,0.3,{transparent:true,opacity:0.35}),concrete:std('#c4c1b9'),paving:std('#b9b6ae'),door:std('#c9cbcb',0.5),ceramic:std('#d3d0c9')};
+const box=(b,m,name,g=G.add)=>{const geo=new T.BoxGeometry(b[1]-b[0],b[5]-b[4],b[3]-b[2]),n=geo.attributes.position.count;geo.setAttribute('irr',new T.BufferAttribute(new Float32Array(n*3).fill(0.85),3));const o=new T.Mesh(geo,M[m]||M.wall);o.position.set((b[0]+b[1])/2,(b[4]+b[5])/2,-(b[2]+b[3])/2);o.name=name||'';g.add(o);o.updateMatrixWorld(true);return o;};
+let n=0; for(const a of (EDIT.add||[])) if(!(a&&a.id==='외벽 위 스팬드럴'&&a.box[3]<11.4)&&a&&a.type==='box'&&a.box&&!a.rise&&a.box.every(Number.isFinite)){box(a.box,a.mat,a.id,a.mat==='ceiling'?G.ceiling:G.add);n++;}
+// SHELL: 실제 골조 = SKP 변환본(b1f1.dae → shell.cjs → data/shell.json). 재질 색은 원본 값, 벽 · 기둥 · 천장만 팀 3D(edit_1F)와 같은 백색 도장
+const SK={'실내_바닥':['#ceccc2',.7],'벽체_통합_밝은회색':['#eeece7',.85],'벽체_윗면_검정':['#eeece7',.85],'회색_콘크리트':['#eeece7',.85],'알루미늄_멀리언':['#838b8c',.45,.4],'원본_b_frame02':['#b2b2b2',.45,.4],'원본_b_바닥1':['#cfcfc9',.8],'원본_b_데에크01__1':['#605343',.6],'원본_Wood_Pecan_33_21_150cm__0':['#715e46',.55],'원본_b_meji':['#1c1c1c',.8],'천장_백색':['#efeee8',.9],'문틀_금속':['#98a3a5',.45,.4],'문짝_밝은회색':['#d2d1c9',.7],'창호_알루미늄':['#737c7d',.45,.4],'창호_손잡이':['#474f52',.4,.5],'원본_b_frame01':['#3a3c3f',.5,.3],'원본_s_석재02':['#777775',.8],'승강기_스테인리스':['#a2a9ab',.35,.6],'승강기_표시부':['#2e383a',.5],'R12_천장패널02':['#949693',.7],'R12_천장패널00':['#a4a49e',.7]};
+const shell=await (await fetch('data/shell.json')).json(), smat=new Map(); let st=0;
+for(const [k,a] of Object.entries(shell)){const [lv,,nm]=k.split('|'), P3=new Float32Array(a.length); for(let i=0;i<a.length;i+=3){P3[i]=a[i]/1000;P3[i+1]=a[i+2]/1000;P3[i+2]=-a[i+1]/1000;}
+  let Q=P3; if(lv==='계단'&&/glass|난간|meji/.test(nm)){const o=[];for(let i=0;i<P3.length;i+=9) if((P3[i+1]+P3[i+4]+P3[i+7])/3<.03) o.push(...P3.subarray(i,i+9));Q=new Float32Array(o);} // 1F 높이 SKP 유리 난간 → 메탈메쉬 HE-5(edit_1F)가 대신
+  if(lv==='1F'&&/R12_천장패널|frame01|meji|b_glass/.test(nm)){const o=[],MU=[.525,4.475,8.425,12.375,16.325],MV=[16.275,20.225,24.2];for(let i=0;i<Q.length;i+=9){const t=Q.subarray(i,i+9),U=[t[0],t[3],t[6]],V=[-t[2],-t[5],-t[8]],cu=(U[0]+U[1]+U[2])/3,cv=(V[0]+V[1]+V[2])/3,ch=(t[1]+t[4]+t[7])/3;
+   if(/R12/.test(nm)&&cu<24.3&&cv<11.31) continue; const W=V.every(q=>q>11.28&&q<11.43),S=U.every(q=>q>17.88&&q<18.06);
+   if(W&&MU.some(m=>U.every(q=>Math.abs(q-m)<.04))) continue; if(S&&MV.some(m=>V.every(q=>Math.abs(q-m)<.04))) continue; if(W&&ch>4.03) continue; o.push(...t);}Q=new Float32Array(o);}
+  if(!Q.length) continue; const g=new T.BufferGeometry(); g.setAttribute('position',new T.BufferAttribute(Q,3)); g.computeVertexNormals(); g.setAttribute('irr',new T.BufferAttribute(new Float32Array(Q.length).fill(.85),3));
+  if(!smat.has(nm)){const q=SK[nm]; const m=/유리|glass/.test(nm)?M.glass.clone():std(...(q||['#e2e0d7',.8])); m.side=T.DoubleSide; smat.set(nm,m);}
+  const o=new T.Mesh(g,smat.get(nm)); o.name='골조 '+k; (/천장/.test(nm)?G.ceiling:G.add).add(o); st+=Q.length/9;
+  if(lv==='계단'&&/Pecan|frame02|데에크/.test(nm)) scene.add(new T.LineSegments(new T.EdgesGeometry(g,30),new T.LineBasicMaterial({color:'#2e251b'})));}
+// 경사 난간(rise): 긴 쪽 축을 따라 높이가 바뀌는 상자
+for(const a of (EDIT.add||[])) if(a&&a.type==='box'&&a.box&&a.rise){const b=a.box,o=box(b,a.mat,a.id),p=o.geometry.attributes.position,U=b[1]-b[0]>=b[3]-b[2],L=U?b[1]-b[0]:b[3]-b[2];for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)+a.rise*(U?(p.getX(i)+L/2)/L:(L/2-p.getZ(i))/L));p.needsUpdate=true;o.geometry.computeVertexNormals();n++;}
+// 메탈메쉬: 마름모 철망(실제 간격 약 4cm)
+{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.strokeStyle='#fff';x.lineWidth=9;x.beginPath();for(const d of [-128,0,128]){x.moveTo(d,0);x.lineTo(d+128,128);x.moveTo(d+128,0);x.lineTo(d,128);}x.stroke();const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;M.mesh.color.set('#a9adb0');M.mesh.opacity=1;M.mesh.map=t;M.mesh.side=T.DoubleSide;M.mesh.depthWrite=false;M.mesh.needsUpdate=true;
+ G.add.traverse((o)=>{if(o.isMesh&&o.material===M.mesh){const p=o.geometry.attributes.position,q=o.geometry.attributes.uv,X=o.geometry.parameters;for(let i=0;i<p.count;i++)q.setXY(i,(X.width>X.depth?p.getX(i):p.getZ(i))/.06,p.getY(i)/.06);q.needsUpdate=true;}});}
+{const sh=new T.Shape([[-60,-60],[90,-60],[90,90],[-.72,90],[-.72,15.8],[-60,15.8]].map(([a,b])=>new T.Vector2(a,b)));sh.holes.push(new T.Path([[-.9,27.2],[-.9,38.2],[15.5,38.2],[15.5,27.2]].map(([a,b])=>new T.Vector2(a,b))));const g=new T.ShapeGeometry(sh);g.rotateX(-Math.PI/2);const o=new T.Mesh(g,M.paving);o.position.y=-.35;o.name='바깥 바닥';scene.add(o);} // 보이드 · DA#2 자리는 뚫는다
+for(const [u,v,w,d,h] of [[-30,14,14,30,12],[-34,44,16,24,16],[4,-34,40,14,14],[40,-30,30,14,10],[10,66,40,14,12]]) box([u-w/2,u+w/2,v-d/2,v+d/2,-.3,h],'concrete','주변 건물');
+/* 흡음판 */ // 도면: CH 3.5 = 단타공(점) 흡음판, 우물 CH 3.8 = 라인타공, 600 나눔(arch1f.js). 줄눈은 600각 조명이 패널 한 칸에 들어가게 맞춘다
+{const tex=(line)=>{const N=2048,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.fillStyle='#f1efe9';x.fillRect(0,0,N,N);x.fillStyle=line?'#a9a59c':'#a39f96';
+  if(line){const k=64;for(let i=0;i<k;i++)x.fillRect((i+.5)*N/k-3.5,0,7,N);}else{const k=64,q=N/k;for(let j=0;j<k;j++)for(let i=0;i<k;i++){if(i%32===0||i%32===31||j%32===0||j%32===31)continue;x.beginPath();x.arc((i+.5)*q,(j+.5)*q,5.2,0,7);x.fill();}}
+  x.fillStyle='#8f8b82';for(const p of [0,N/2]){x.fillRect(p-5,0,10,N);x.fillRect(0,p-5,N,10);}x.fillRect(N-5,0,5,N);x.fillRect(0,N-5,N,5);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=16;return t;};
+ const dotM=std('#ffffff',.95,0,{map:tex(false)}),lineM=std('#ffffff',.95,0,{map:tex(true)});
+ for(const o of G.ceiling.children){const nm=o.name||'';if(!/^천장/.test(nm)||/^천장 단/.test(nm))continue;const p=o.geometry.attributes.position,q=o.geometry.attributes.uv;for(let i=0;i<p.count;i++)q.setXY(i,(p.getX(i)+o.position.x-.57)/1.2,(-(p.getZ(i)+o.position.z)-.25)/1.2);q.needsUpdate=true;o.material=/우물/.test(nm)?lineM:dotM;}}
+/* 흡음판 끝 */
+// 천장 기구: 도면 좌표 그대로
+const ceilH=(u,v)=>{for(const [a,b,c,d] of [[2.3,15.3,14.14,17.48],[2.3,15.3,22.03,25.38],[10.43,21.73,29.93,33.28],[25.72,33.68,29.93,33.28]]) if(u>a&&u<b&&v>c&&v<d) return 3.795; return 3.5;};
+const on=new T.MeshBasicMaterial({color:'#ffffff'}), gr=std('#dcdcd8',.6), K=LIGHTS.kinds;
+for(const i of LIGHTS.items){const k=K[i.k]; if(!k) continue; const h=ceilH(i.u,i.v)-.006; let g,m=on;
+  if(i.k==='diffuser'){for(const R of [.22,.15,.08]){const o=new T.Mesh(new T.TorusGeometry(R,.016,8,32).rotateX(Math.PI/2),gr);o.position.set(i.u,h-.004,-i.v);G.ceiling.add(o);}continue;}
+  if(i.k==='sprinkler'||i.k==='emergency'){g=new T.CylinderGeometry(.03,.03,.04,12);m=gr;} else if(k.round) g=new T.CylinderGeometry(k.w/2,k.w/2,.008,24); else g=new T.BoxGeometry(k.w,.008,k.d);
+  if(/^ac/.test(i.k)) m=gr; const o=new T.Mesh(g,m); o.position.set(i.u,h,-i.v); G.ceiling.add(o);}
+/* 필로티 */
+{M.pceil=std('#c9c4bb',.8);M.prise=std('#b9b3a8',.8);M.pjoint=std('#4b4844',.9);M.pline=new T.MeshBasicMaterial({color:'#fff6e6'});M.pfr=std('#3a3c3f',.45,.35);M.pspan=std('#3f4347',.18,.2);M.pcol=std('#b7b0a5',.75);M.pgrav=std('#d6d2c9',.95);M.pgreen=std('#8c9a7c',.95);M.ptr=std('#7d7266',.95);
+ const B=(b,m,nm)=>box(b,m,'필로티 '+nm), C=[]; const col=(u0,u1,rows)=>rows.forEach(([v0,v1,H,L])=>C.push({u0,u1,v0,v1,H,L}));
+ col(-.65,3.4,[[7.35,11.28,6,1],[3.4,7.35,7,0],[-.75,3.4,8,0]]); col(3.4,7.35,[[7.35,11.28,5,0],[3.4,7.35,6,1],[-.75,3.4,7.5,1]]);
+ col(7.35,11.3,[[8.45,11.28,4.5,1],[3.4,8.45,5.5,0],[-.75,3.4,7,0]]); col(11.3,15.25,[[8.45,11.28,4,0],[3.4,8.45,5,1],[-.75,3.4,6,1]]);
+ col(15.25,19.8,[[8.45,11.28,4,1],[3.4,8.45,4,0],[-.75,3.4,4,0]]); col(19.8,24.25,[[8.45,11.28,3.5,1],[3.4,8.45,3.5,0],[-.75,3.4,3.5,0]]);
+ for(const c of C){const {u0,u1,v0,v1,H,L}=c,j=.006;B([u0,u1,v0,v1,H,H+.03],'pceil','판');
+  for(const b of [[u0,u0+j,v0,v1],[u1-j,u1,v0,v1],[u0,u1,v0,v0+j],[u0,u1,v1-j,v1]]) B([...b,H-.002,H],'pjoint','줄눈');
+  const a0=u0+.25,a1=u1-.25,b0=v0+.25,b1=v1-.25,w=L?.045:.005;for(const b of [[a0,a0+w,b0,b1],[a1-w,a1,b0,b1],[a0,a1,b0,b0+w],[a0,a1,b1-w,b1]]) B([...b,H-.004,H-.001],L?'pline':'pjoint',L?'선 조명':'판 줄눈');}
+ for(let i=0;i<C.length;i++)for(let k=i+1;k<C.length;k++){const a=C[i],b=C[k],lo=Math.min(a.H,b.H),hi=Math.max(a.H,b.H);if(hi-lo<.01)continue;const ou=[Math.max(a.u0,b.u0),Math.min(a.u1,b.u1)],ov=[Math.max(a.v0,b.v0),Math.min(a.v1,b.v1)];
+  if(Math.abs(ou[1]-ou[0])<.001&&ov[1]-ov[0]>.05) B([ou[0]-.01,ou[0]+.01,ov[0],ov[1],lo,hi+.03],'prise','단'); else if(Math.abs(ov[1]-ov[0])<.001&&ou[1]-ou[0]>.05) B([ou[0],ou[1],ov[0]-.01,ov[0]+.01,lo,hi+.03],'prise','단');}
+ for(const u of [0,7.9,15.8,23.7]) for(const v of [0,3.95]){const H=C.find(c=>u>=c.u0&&u<c.u1&&v>=c.v0&&v<c.v1)?.H||4;B([u-.38,u+.38,v-.38,v+.38,-.02,H],'pcol','기둥');for(let q=1.2;q<H;q+=1.2)B([u-.382,u+.382,v-.382,v+.382,q,q+.006],'pjoint','기둥 줄눈');B([u-.75,u+.75,v-.75,v+.75,-.03,-.004],'pgrav','자갈');}
+ B([23.32,24.08,15.41,16.17,-.02,3.5],'pcol','기둥'); B([27.4,31.6,15.6,20.1,-.02,4],'pcol','코어');
+ // 커튼월 가로대 · 환기창 · 스팬드럴
+ const F=(b)=>B(b,'pfr','창틀'),vv=[11.29,11.45]; for(const b of [-.65,3.4,7.35,11.3,15.25]){const m1=b+(b<0?1.175:1.075),m2=b+(b<0?2.075:1.975);F([b,m2,...vv,.875,.925]);F([m1,m2,...vv,1.525,1.575]);F([m1-.026,m1+.026,...vv,.9,4]);F([m1+.026,m1+.06,11.285,11.36,.925,1.525]);F([m2-.06,m2-.026,11.285,11.36,.925,1.525]);F([m1,m2,11.285,11.36,.925,.96]);F([m1,m2,11.285,11.36,1.49,1.525]);}
+ for(const [b,m1,m2] of [[15.2,16.275,17.175],[19.15,20.225,21.125],[23.1,24.2,25.1]]){const U=[17.87,18.03];F([...U,b,m2,.875,.925]);F([...U,m1,m2,1.525,1.575]);F([...U,m1-.026,m1+.026,.9,4]);}
+ for(const [a,b,m,H] of [[-.65,3.4,1.425,6],[3.4,7.35,5.375,5],[7.35,11.3,9.325,4.5]]){B([a,b,11.3,11.34,4,H],'pspan','스팬드럴');for(const u of [a+.03,m,b-.03])F([u-.026,u+.026,11.28,11.34,4,H]);F([a,b,11.28,11.34,H-.05,H]);}
+ B([-.6,18,11.46,11.5,3.52,3.98],'pspan','천장 속 막음');
+ // 바닥: L-303
+ const pave=(u0,u1,v0,v1,draw)=>{const q=150,c=document.createElement('canvas');c.width=Math.round((u1-u0)*q);c.height=Math.round((v1-v0)*q);const g=c.getContext('2d'),R=(a,b,d,e,f)=>{g.fillStyle=f;g.fillRect((a-u0)*q,(v1-e)*q,(b-a)*q,(e-d)*q);},LU=(u,d,e)=>R(u-.004,u+.004,d,e,'#6f6c66'),LV=(v,a,b)=>R(a,b,v-.004,v+.004,'#6f6c66');draw(R,LU,LV);
+  const im=g.getImageData(0,0,c.width,c.height),D=im.data;let s=7;for(let i=0;i<D.length;i+=4){s=(s*16807)%2147483647;const k=((s%1000)/1000-.5)*26;D[i]+=k;D[i+1]+=k;D[i+2]+=k;}g.putImageData(im,0,0);
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;const o=new T.Mesh(new T.PlaneGeometry(u1-u0,v1-v0).rotateX(-Math.PI/2),std('#ffffff',.75,0,{map:t}));o.position.set((u0+u1)/2,-.009,-(v0+v1)/2);o.name='필로티 바닥 판석';scene.add(o);};
+ const PO='#bdb9b0',MA='#6d6c6a',GO='#a29d96';
+ pave(-.7,30,-.86,11.3,(R,LU,LV)=>{R(-.7,30,-.86,11.3,PO);for(let u=-.4;u<18.02;u+=.6)LU(u,-.86,11.3);for(let u=18.52;u<30;u+=.6)LU(u,-.86,11.3);for(let v=.73;v<11.3;v+=1.8)LV(v,-.7,18.02);for(let v=.16;v<11.3;v+=1.8)LV(v,18.02,30);
+  R(6.77,18.02,-.86,8.41,MA);for(let u=6.77;u<18.02;u+=.4)LU(u,-.86,8.41);for(let v=.73;v<8.41;v+=1.8)LV(v,6.77,18.02);
+  for(const [u,d] of [[.58,-.86],[2.99,-.86],[5.6,-.86],[6.77,8.41],[9.37,8.41],[11.97,8.41],[13.12,8.41],[15.72,8.41]]){const w=u<1?.2:.4;R(u,u+w,d,11.3,MA);for(let v=.73;v<11.3;v+=1.8)if(v>d)LV(v,u,u+w);}});
+ pave(18.03,30,11.3,27.1,(R,LU,LV)=>{R(18,30,11.3,15,PO);R(18,30,15,27.1,GO);for(let u=18.52;u<30;u+=.6)LU(u,11.3,27.1);for(let v=12.76;v<27.1;v+=1.8)LV(v,18,30);});
+ {const o=new T.Mesh(new T.PlaneGeometry(60,4).rotateX(-Math.PI/2),std('#aaa69d',.9));o.position.set(24,-.012,2.86);o.name='보도 블록';scene.add(o);}
+ {const o=new T.Mesh(new T.PlaneGeometry(60,75).rotateX(-Math.PI/2),std('#a9a89b',.95));o.position.set(-30.7,-5.4,-53.3);o.name='북쪽 아래 마당';scene.add(o);B([-60,-.72,15.5,15.8,-5.4,-.35],'concrete','북쪽 옹벽');}
+ for(const [u,v,r] of [[-5,18,1.7],[-7.5,23,2],[-4.8,28,1.6],[-9,32,2.1],[-11,19.5,2.2],[-5.5,11.5,1.5],[-8,6,1.7]]){const y0=v>15.8?-5.4:-.35,cy=v>15.8?.4:3;const t=new T.Mesh(new T.CylinderGeometry(.09,.13,cy-y0,8),M.ptr);t.position.set(u,(cy+y0)/2,-v);scene.add(t);for(let i=0;i<7;i++){const o=new T.Mesh(new T.IcosahedronGeometry(r*.55,2),M.pgreen);o.position.set(u+Math.cos(i*2.1)*r*.5,cy+((i*37)%10-5)*.12*r,-v+Math.sin(i*2.1)*r*.5);scene.add(o);}}}
+/* 필로티 끝 */
+const cam=new T.PerspectiveCamera(70,innerWidth/innerHeight,.05,300); scene.updateMatrixWorld(true);
+const P={ready:true,THREE:T,F0:0,G,grid:null,warnings:[],cam,scene}; window.__pl=P;
+/* 바닥색 */ scene.traverse((o)=>{if(o.isMesh&&/카펫/.test(o.name)){o.material=std('#c9c4ba',.45);}});
+/* 글자판 */
+const sign=(u,v,hh,w,ht,draw)=>{const c=document.createElement('canvas');c.width=Math.round(w*700);c.height=Math.round(ht*700);const x=c.getContext('2d');draw(x,c.width,c.height);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const m=new T.Mesh(new T.PlaneGeometry(w,ht),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.position.set(u,hh,-v);scene.add(m);};
+const FT='Bahnschrift, "Arial Narrow", Arial';
+sign(7.9,14.672,3.295,5.7,.2,(x,W,H)=>{x.font='500 '+H*.94+'px '+FT;x.letterSpacing='3px';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#2a1712';x.fillText("ART BOOKS  /  LP  /  ZINE  /  OBJECTS  /  TODAY'S SPECIAL",W/2,H*.54);});
+const menu=(u,L,big)=>sign(u,15.512,1.87,.615,.57,(x,W,H)=>{x.fillStyle='#ff9a4e';x.fillRect(0,0,W,H);x.fillStyle='#2a1712';x.strokeStyle='#2a1712';x.lineWidth=1.5;x.textBaseline='alphabetic';L.forEach(([a,b],i)=>{const y=H*(.13+i*.135);x.font='500 '+H*.1+'px '+FT;x.textAlign='left';x.fillText(a,W*.07,y);x.textAlign='right';x.fillText(b,W*.93,y);x.beginPath();x.moveTo(W*.07,y+H*.03);x.lineTo(W*.93,y+H*.03);x.stroke();});if(big){x.font='700 '+H*.22+'px '+FT;x.textAlign='center';x.fillText(big,W/2,H*.93,W*.86);}});
+menu(6.5675,[['Essay','220p'],['Short Story','96p'],['Novel','384p'],['Poetry','120p'],['Comics','180p']]); menu(9.2325,[['Art','240p'],['Science','312p'],['Picture Book','40p'],['Travel','260p']],'GOURMET');
+sign(7.9,15.455,2.05,.36,.1,(x,W,H)=>{x.font='600 '+H*.62+'px '+FT;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#2a1712';x.fillText('Order Here',W/2,H*.54);});
+window.__plan=(u0,u1,v0,v1)=>{const o=new T.OrthographicCamera(-(u1-u0)/2,(u1-u0)/2,(u1-u0)/2*innerHeight/innerWidth,-(u1-u0)/2*innerHeight/innerWidth,.1,20);o.position.set((u0+u1)/2,2.6,-(v0+v1)/2);o.up.set(0,0,-1);o.lookAt((u0+u1)/2,0,-(v0+v1)/2);o.updateMatrixWorld(true);r.render(scene,o);return r.domElement.toDataURL('image/png');};
+/* 글자판 끝 */
+/* 글자판2 */
+const RY={'v-':0,'v+':Math.PI,'u+':Math.PI/2,'u-':-Math.PI/2};
+const tag=([u,v,hh,w,ht,face],txt,font,k,sp=0)=>{const c=document.createElement('canvas'),q=1600;c.width=Math.round(w*q);c.height=Math.round(ht*q);const x=c.getContext('2d');let z=c.height*k;x.letterSpacing=sp+'px';x.font=font.replace('#',z);const m=x.measureText(txt).width;if(m>c.width*.86){z*=c.width*.86/m;x.font=font.replace('#',z);}x.textAlign='center';x.textBaseline='middle';x.fillStyle='#241a14';x.fillText(txt,c.width/2,c.height*.54);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const o=new T.Mesh(new T.PlaneGeometry(w,ht),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));o.position.set(u,hh,-v);o.rotation.y=RY[face];scene.add(o);};
+const TALL=[['Essay','MEMOIR / LETTERS'],['Novel','CLASSIC / MODERN'],['Poetry','VERSE / LYRIC'],['Picture Book','STORY / ART'],['Art','DESIGN / PHOTO']],LOW=[['Comics','GRAPHIC NOVEL'],['Zine','INDEPENDENT']];
+{const L=(window.__cat||[]),us=[...new Set(L.filter(q=>!q.low).map(q=>q.c))].sort((a,b)=>a-b),ls=[...new Set(L.filter(q=>q.low).map(q=>q.a0))].sort((a,b)=>a-b);
+for(const q of L){const [a,b]=q.low?LOW[ls.indexOf(q.a0)]:TALL[us.indexOf(q.c)];tag(q.low?q.side:q.end,a,'400 #px "Bodoni MT", Didot, Georgia, serif',.82);tag(q.low?q.end:q.side,b,'500 #px "Bahnschrift Condensed", Bahnschrift, Arial',.56,6);}}
+for(const xc of [7.78,15.68]) for(const [d,f] of [[-.0175,'u-'],[.0175,'u+']]) tag([xc+d,12.38,2.71,.30,.116,f],'READ BAR','500 #px Georgia, serif',.5,10);
+/* 글자판2 끝 */
+window.__shot=(c)=>{const W=innerWidth,H=innerHeight,two=+c.persp===2; cam.fov=c.fov; cam.near=c.near||.05; cam.position.set(c.u,c.h,-c.v); cam.rotation.set(two?0:Math.atan(c.tilt),c.a-Math.PI/2,0,'YXZ'); if(cam.view)cam.clearViewOffset(); if(two&&c.tilt)cam.setViewOffset(W,H,0,-c.tilt/Math.tan(c.fov*Math.PI/360)*H/2,W,H); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); r.render(scene,cam); return r.domElement.toDataURL('image/png');};
+window.__info={boxes:n,shell:st,cat:(window.__cat||[]).length,v3:window.__v3||null,warn:P.warnings}; window.__done=true;
+</script></body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>1F 컬쳐고멧 평면 편집</title>
+<style>
+body{margin:0;font-family:Pretendard,'Malgun Gothic',sans-serif;display:flex;height:100vh;background:#f1efea;color:#16161a}
+#wrap{flex:1;overflow:auto;position:relative}
+#wrap svg{display:block;width:100%;height:auto;user-select:none}
+#side{width:320px;background:#fff;border-left:1px solid #ddd;padding:14px;box-sizing:border-box;overflow:auto;font-size:13px}
+h1{font-size:15px;margin:0 0 6px}
+.hint{color:#777;line-height:1.55;margin-bottom:10px}
+button{font:inherit;padding:6px 10px;margin:0 4px 6px 0;border:1px solid #bbb;background:#fafafa;border-radius:5px;cursor:pointer}
+button:hover{background:#eee}
+g.it[data-no],g.tg{cursor:grab}
+g.sel>*{stroke:#1a6fff!important;stroke-width:2.6!important}
+g.tg.sel circle{fill:#1a6fff!important}
+#info{background:#f6f5f2;border-radius:6px;padding:8px;margin:8px 0;min-height:40px;line-height:1.5}
+#list div{padding:3px 4px;border-radius:4px;cursor:pointer}
+#list div:hover{background:#f0eee9}
+#list div.on{background:#e3edff}
+#list b{display:inline-block;width:26px}
+.mv{color:#1a6fff;font-size:11px}
+</style></head><body>
+<div id="wrap"><!--SVG--></div>
+<div id="side">
+<h1>평면 편집</h1>
+<div class="hint">끌어서 옮기기 · 방향키 5cm (Shift 50cm) · R 90° 회전 · Ctrl+Z 되돌리기.<br>바뀐 자리는 이 브라우저에 자동 저장됩니다. 다 옮기면 <b>JSON 저장</b>으로 받아 Claude에게 파일을 알려 주세요.</div>
+<button id="save">JSON 저장</button><button id="copy">복사</button><button id="reset">처음으로</button>
+<div id="info">선택한 것 없음</div>
+<div id="list"></div>
+</div>
+<script>
+const J = /*JSON*/null;
+const svg = document.querySelector('#wrap svg');
+const S = +svg.dataset.s, X0 = +svg.dataset.x0, Y1 = +svg.dataset.y1;
+const KEY = 'plan-edit-m1215';
+const st = JSON.parse(localStorage.getItem(KEY) || '{}'); // no -> {dx,dy (m), a (deg cw)}
+const undo = [];
+const groups = {}; // no -> [g...]
+svg.querySelectorAll('g.it[data-no], g.tg[data-no]').forEach((g) => (groups[g.dataset.no] ||= []).push(g));
+const itemOf = (no) => no[0] === 'f' ? J.floor[+no.slice(1)] : J.items.find((e) => String(e.no) === no);
+const cenM = (sh) => { const q = sh.rect || sh.stadium; if (q) return [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2]; if (sh.circle) return sh.circle.slice(0, 2); const p = sh.poly || sh.line; return [p.reduce((a, v) => a + v[0], 0) / p.length, p.reduce((a, v) => a + v[1], 0) / p.length]; };
+const cenOf = (no) => { const e = itemOf(no); const cs = e.shapes.map(cenM); return [cs.reduce((a, v) => a + v[0], 0) / cs.length, cs.reduce((a, v) => a + v[1], 0) / cs.length]; };
+const px = ([x, y]) => [(x - X0) * S, (Y1 - y) * S];
+function apply(no) {
+  const t = st[no] || { dx: 0, dy: 0, a: 0 }, [cx, cy] = px(cenOf(no));
+  for (const g of groups[no] || []) {
+    if (g.classList.contains('tg')) g.setAttribute('transform', `translate(${t.dx * S} ${-t.dy * S})`);
+    else g.setAttribute('transform', `translate(${t.dx * S} ${-t.dy * S}) rotate(${t.a} ${cx} ${cy})`);
+  }
+}
+function persist() { localStorage.setItem(KEY, JSON.stringify(st)); renderList(); }
+function push() { undo.push(JSON.stringify(st)); if (undo.length > 100) undo.shift(); }
+let sel = null;
+function select(no) {
+  document.querySelectorAll('.sel').forEach((g) => g.classList.remove('sel'));
+  sel = no; if (no) for (const g of groups[no] || []) g.classList.add('sel');
+  showInfo(); renderList();
+}
+function showInfo() {
+  const el = document.getElementById('info');
+  if (!sel) { el.textContent = '선택한 것 없음'; return; }
+  const e = itemOf(sel), t = st[sel] || { dx: 0, dy: 0, a: 0 }, [cx, cy] = cenOf(sel);
+  el.innerHTML = `<b>${sel[0] === 'f' ? '바닥' : sel}. ${e.name || ''}</b><br>${e.spec || ''}<br><span class="mv">중심 x ${(cx + t.dx).toFixed(2)} · y ${(cy + t.dy).toFixed(2)} m · 이동 ${t.dx.toFixed(2)}, ${t.dy.toFixed(2)} · 회전 ${t.a}°</span>`;
+}
+function renderList() {
+  const L = document.getElementById('list'); L.innerHTML = '';
+  for (const no of Object.keys(groups)) {
+    const e = itemOf(no); if (!e) continue; const t = st[no];
+    const d = document.createElement('div'); if (no === sel) d.className = 'on';
+    d.innerHTML = `<b>${no[0] === 'f' ? '바닥' : no}</b>${e.name || ''}${t && (t.dx || t.dy || t.a) ? ' <span class="mv">● 옮김</span>' : ''}`;
+    d.onclick = () => select(no); L.appendChild(d);
+  }
+}
+const toSvg = (ev) => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+let drag = null;
+svg.addEventListener('pointerdown', (ev) => {
+  const g = ev.target.closest('g[data-no]'); if (!g || !groups[g.dataset.no]) { select(null); return; }
+  const no = g.dataset.no; select(no); push();
+  const p = toSvg(ev), t = st[no] ||= { dx: 0, dy: 0, a: 0 };
+  drag = { no, p0: p, dx: t.dx, dy: t.dy }; svg.setPointerCapture(ev.pointerId); ev.preventDefault();
+});
+svg.addEventListener('pointermove', (ev) => {
+  if (!drag) return; const p = toSvg(ev), t = st[drag.no], q = 0.05;
+  t.dx = Math.round((drag.dx + (p.x - drag.p0.x) / S) / q) * q; t.dy = Math.round((drag.dy - (p.y - drag.p0.y) / S) / q) * q;
+  apply(drag.no); showInfo();
+});
+svg.addEventListener('pointerup', () => { if (drag) { drag = null; persist(); } });
+addEventListener('keydown', (ev) => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.key === 'z') { const u = undo.pop(); if (u) { const o = JSON.parse(u); for (const k of Object.keys(st)) delete st[k]; Object.assign(st, o); Object.keys(groups).forEach(apply); persist(); showInfo(); } ev.preventDefault(); return; }
+  if (!sel) return; const t = st[sel] ||= { dx: 0, dy: 0, a: 0 }, d = ev.shiftKey ? 0.5 : 0.05;
+  const m = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, d], ArrowDown: [0, -d] }[ev.key];
+  if (m) { push(); t.dx = +(t.dx + m[0]).toFixed(3); t.dy = +(t.dy + m[1]).toFixed(3); }
+  else if (ev.key === 'r' || ev.key === 'R') { push(); t.a = (t.a + 90) % 360; }
+  else if (ev.key === 'Escape') { select(null); return; }
+  else return;
+  ev.preventDefault(); apply(sel); persist(); showInfo();
+});
+function exported() {
+  const out = JSON.parse(JSON.stringify(J));
+  const tx = (no, shapes) => {
+    const t = st[no]; if (!t || !(t.dx || t.dy || t.a)) return shapes;
+    const [cx, cy] = cenOf(no), r = -t.a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    const P = ([x, y]) => [+(cx + (x - cx) * c - (y - cy) * s + t.dx).toFixed(3), +(cy + (x - cx) * s + (y - cy) * c + t.dy).toFixed(3)];
+    const box = (q) => { const pts = [[q[0], q[1]], [q[2], q[3]]].map(P); return [Math.min(pts[0][0], pts[1][0]), Math.min(pts[0][1], pts[1][1]), Math.max(pts[0][0], pts[1][0]), Math.max(pts[0][1], pts[1][1])]; };
+    return shapes.map((sh) => { const n = { ...sh };
+      if (sh.rect) n.rect = box(sh.rect); if (sh.stadium) n.stadium = box(sh.stadium);
+      if (sh.circle) n.circle = [...P(sh.circle), sh.circle[2]]; if (sh.poly) n.poly = sh.poly.map(P); if (sh.line) n.line = sh.line.map(P); return n; });
+  };
+  out.items.forEach((e) => (e.shapes = tx(String(e.no), e.shapes)));
+  (out.floor || []).forEach((z, i) => (z.shapes = tx('f' + i, z.shapes)));
+  return JSON.stringify(out, null, 1);
+}
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exported()], { type: 'application/json' })); a.download = 'plan-1215-edited.json'; a.click(); };
+document.getElementById('copy').onclick = async () => { await navigator.clipboard.writeText(exported()); alert('복사했어요. Claude 대화창에 붙여 넣어도 됩니다.'); };
+document.getElementById('reset').onclick = () => { if (!confirm('옮긴 것을 모두 처음 자리로 되돌릴까요?')) return; push(); for (const k of Object.keys(st)) delete st[k]; Object.keys(groups).forEach(apply); persist(); showInfo(); };
+Object.keys(groups).forEach(apply); renderList();
+</script></body></html>

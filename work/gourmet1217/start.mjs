@@ -1,0 +1,9 @@
+// 1F 콘텐츠 라이브러리 & 숍 3D 보기: node start.mjs [포트]  → http://localhost:5216/?view
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const HERE = path.dirname(fileURLToPath(import.meta.url)), SITE = path.join(HERE, 'site'), MOD = path.join(HERE, '../../node_modules/three'), MINE = path.join(HERE, 'angles-user.json'), PORT = +process.argv[2] || 5216;
+const MT = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8' }, read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')).cuts; } catch { return []; } };
+const list = () => [...read(path.join(HERE, 'angles-done.json')), ...read(path.join(HERE, 'cuts-extra.json')).filter((c) => /^(m1|st4)$/.test(c.id)).map((c) => ({ ...c, title: c.id === 'st4' ? '계단실 (B1 상상케이브로)' : '주황 메뉴판' })), ...read(MINE)];
+http.createServer((q, s) => { const u = decodeURIComponent(q.url.split('?')[0]), end = (c, t, d) => { s.writeHead(c, { 'content-type': t, 'cache-control': 'no-store' }); s.end(d); };
+  if (u === '/api/angles') { if (q.method !== 'POST') return end(200, MT['.json'], JSON.stringify(list())); let b = ''; q.on('data', (d) => { b += d; if (b.length > 5000) q.destroy(); }); q.on('end', () => { try { const c = JSON.parse(b), cuts = read(MINE); cuts.push({ id: 'u' + (cuts.length + 1), ...c }); fs.writeFileSync(MINE, JSON.stringify({ cuts }, null, 1)); end(200, MT['.json'], '{}'); } catch { end(400, MT['.json'], '{}'); } }); return; }
+  const root = u.startsWith('/three/') ? MOD : SITE, f = path.join(root, u.startsWith('/three/') ? u.slice(7) : u === '/' ? 'index.html' : u); if (!f.startsWith(root)) return end(403, 'text/plain', '');
+  fs.readFile(f, (e, d) => end(e ? 404 : 200, MT[path.extname(f)] || 'application/octet-stream', e ? '' : d)); }).listen(PORT, '127.0.0.1', () => console.log(`http://localhost:${PORT}/?view`));
